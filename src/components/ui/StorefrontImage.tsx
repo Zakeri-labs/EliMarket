@@ -7,6 +7,9 @@ import {
   resolveStaticImagePath,
 } from "@/lib/images/blur-placeholders";
 import { cn } from "@/app/utils/cn";
+import { useState } from "react";
+import { useStoreSettings } from "@/app/_hooks/use-store-settings";
+import { ImageLoadingPlaceholder } from "@/components/ui/ImageLoadingPlaceholder";
 
 type StorefrontImageProps = Omit<
   ImageProps,
@@ -43,9 +46,18 @@ export function StorefrontImage({
   fill,
   width,
   height,
+  onLoad,
+  onError,
   ...props
 }: StorefrontImageProps) {
+  const { imagePlaceholder } = useStoreSettings();
+  const [loadedSrc, setLoadedSrc] = useState<unknown>(null);
   if (!src) return null;
+  /* Logo mode: the logo is the loading state, so the blur preview would only hide it.
+     Only `fill` images get it — fixed-size ones have no box to centre a logo in and keep the blur. */
+  /* priority (above-the-fold) images must paint without waiting for JS, so they keep the blur. */
+  const logoMode = imagePlaceholder === "logo" && Boolean(fill) && !props.priority;
+  const loaded = loadedSrc === src;
 
   const resolvedStatic =
     typeof src === "string" ? resolveStaticImagePath(src) : null;
@@ -69,15 +81,24 @@ export function StorefrontImage({
       width={!fill ? width : undefined}
       height={!fill ? height : undefined}
       unoptimized={skipOptimizer || props.unoptimized}
-      className={cn("bg-transparent", className)}
+      onLoad={(e) => {
+        setLoadedSrc(src);
+        onLoad?.(e);
+      }}
+      onError={(e) => {
+        // A broken image must not leave the logo up forever.
+        setLoadedSrc(src);
+        onError?.(e);
+      }}
+      className={cn("bg-transparent", logoMode && "transition-opacity duration-300", logoMode && !loaded && "opacity-0", className)}
       style={{
         backgroundColor: "transparent",
         ...(!fill ? { width: "auto", height: "auto" } : {}),
         ...props.style,
       }}
-      placeholder={withBlur && !skipOptimizer ? "blur" : undefined}
+      placeholder={withBlur && !skipOptimizer && !logoMode ? "blur" : undefined}
       blurDataURL={
-        withBlur && !skipOptimizer && !useStaticBlur ? remoteBlurDataUrl : undefined
+        withBlur && !skipOptimizer && !useStaticBlur && !logoMode ? remoteBlurDataUrl : undefined
       }
     />
   );
@@ -87,6 +108,11 @@ export function StorefrontImage({
       <span
         className={cn("relative block h-full w-full overflow-hidden", wrapperClassName)}
       >
+        {logoMode && !loaded ? (
+          <span className="absolute inset-0">
+            <ImageLoadingPlaceholder mode="logo" />
+          </span>
+        ) : null}
         {image}
       </span>
     );

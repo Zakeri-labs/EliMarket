@@ -1,7 +1,8 @@
-import { cn } from "@/app/utils/cn";
+"use client";
 
-/** Plain shimmering block shown while an image loads; relies on the
- * ancestor `.skeleton` class (see globals.css) for the grey pulse. */
+import { ImageLoadingPlaceholder } from "@/components/ui/ImageLoadingPlaceholder";
+
+/** Image slot shown while card data loads: grey shimmer or store logo, as set in admin. */
 export function SkeletonImage({ className }: { className?: string }) {
-  return <div className={cn("target h-full w-full", className)} />;
+  return <ImageLoadingPlaceholder className={className} />;
 }

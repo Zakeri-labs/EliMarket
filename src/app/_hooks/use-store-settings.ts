@@ -1,13 +1,15 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useSeededStoreSettings } from "@/app/_hooks/SeedStoreSettings";
 import { getStoreSettingsAction } from "@/app/_actions/settings-actions";
-import type { StoreSettings } from "@/app/_types/database.types";
+import type { ImagePlaceholderMode, StoreSettings } from "@/app/_types/database.types";
 
 const FALLBACK_SETTINGS: StoreSettings = {
   id: "default",
   show_prices: true,
   show_product_detail_extras: true,
+  image_placeholder: "skeleton",
   cash_surcharge: 0,
   updated_at: "",
   hero_badge: null,
@@ -30,6 +32,7 @@ const FALLBACK_SETTINGS: StoreSettings = {
 };
 
 export function useStoreSettings() {
+  const seed = useSeededStoreSettings();
   const query = useQuery({
     queryKey: ["store-settings"],
     queryFn: async () => {
@@ -38,7 +41,8 @@ export function useStoreSettings() {
       return result.data ?? FALLBACK_SETTINGS;
     },
     staleTime: 15_000,
-    placeholderData: FALLBACK_SETTINGS,
+    // Storefront: server-read settings (no fallback flash). Admin: fallback until loaded.
+    ...(seed ? { initialData: seed } : { placeholderData: FALLBACK_SETTINGS }),
   });
 
   return {
@@ -48,6 +52,7 @@ export function useStoreSettings() {
     loadFailed: query.isError && query.data === undefined,
     showPrices: query.data?.show_prices ?? true,
     showProductDetailExtras: query.data?.show_product_detail_extras ?? true,
+    imagePlaceholder: (query.data?.image_placeholder === "logo" ? "logo" : "skeleton") as ImagePlaceholderMode,
     cashSurcharge: Number(query.data?.cash_surcharge ?? 0),
     hero: query.data ?? FALLBACK_SETTINGS,
   };

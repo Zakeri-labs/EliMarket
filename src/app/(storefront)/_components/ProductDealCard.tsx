@@ -52,7 +52,7 @@ export function ProductDealCard({
       )}
       aria-busy={isSkeleton}
     >
-      {isSkeleton ? <div className="target absolute inset-0 z-10 !rounded-none" aria-hidden /> : null}
+      {isSkeleton ? <SkeletonImage className="absolute inset-0 z-10 !rounded-none" /> : null}
       <Link
         href={isSkeleton ? "#" : `/products/${product.slug}`}
         className="flex flex-1 flex-col"

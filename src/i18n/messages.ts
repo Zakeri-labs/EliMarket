@@ -342,6 +342,7 @@ export type Messages = {
     priceDisabled: string;
     productExtrasShown: string;
     productExtrasHidden: string;
+    imagePlaceholderSaved: string;
     cashSurchargeSaved: string;
     receiptSettingsSaved: string;
     riderAssigned: string;
@@ -1074,6 +1075,14 @@ export type Messages = {
       confirmOffTitle: string;
       confirmOffDesc: string;
       confirmOffAction: string;
+    };
+    imagePlaceholder: {
+      title: string;
+      desc: string;
+      skeleton: string;
+      skeletonDesc: string;
+      logo: string;
+      logoDesc: string;
     };
     productExtrasToggle: {
       title: string;
@@ -1872,6 +1881,7 @@ const fa: Messages = {
     priceDisabled: "نمایش قیمت غیرفعال شد",
     productExtrasShown: "بخش جزئیات محصول (تب‌ها و خرید همزمان) نمایش داده می‌شود",
     productExtrasHidden: "بخش جزئیات محصول (تب‌ها و خرید همزمان) مخفی شد",
+    imagePlaceholderSaved: "حالت نمایش هنگام بارگذاری تصاویر ذخیره شد",
     cashSurchargeSaved: "هزینه پرداخت در محل ذخیره شد",
     receiptSettingsSaved: "تنظیمات فاکتور ذخیره شد",
     riderAssigned: "پیک تخصیص یافت",
@@ -2627,6 +2637,14 @@ const fa: Messages = {
       confirmOffTitle: "قیمت‌ها در کل فروشگاه مخفی بشه؟",
       confirmOffDesc: "با این کار قیمت محصولات برای همه‌ی مشتریان مخفی و سبد خرید غیرفعال می‌شود.",
       confirmOffAction: "بله، مخفی کن",
+    },
+    imagePlaceholder: {
+      title: "هنگام بارگذاری تصاویر",
+      desc: "تا وقتی عکس محصولات و بنرها کامل باز نشده، به جای آن این نمایش داده می‌شود.",
+      skeleton: "قاب خاکستری",
+      skeletonDesc: "یک قاب خاکستری ساده که آرام کم‌رنگ و پررنگ می‌شود.",
+      logo: "لوگوی فروشگاه",
+      logoDesc: "لوگوی کم‌رنگ فروشگاه، وسط قاب.",
     },
     productExtrasToggle: {
       title: "تب‌ها و خرید همزمان در صفحه محصول",
@@ -3424,6 +3442,7 @@ const ar: Messages = {
     priceDisabled: "تم إيقاف عرض الأسعار",
     productExtrasShown: "يظهر قسم تفاصيل المنتج (التبويبات والمنتجات المقترنة)",
     productExtrasHidden: "تم إخفاء قسم تفاصيل المنتج (التبويبات والمنتجات المقترنة)",
+    imagePlaceholderSaved: "تم حفظ طريقة العرض أثناء تحميل الصور",
     cashSurchargeSaved: "تم حفظ رسوم الدفع عند الاستلام",
     receiptSettingsSaved: "تم حفظ إعدادات الفاتورة",
     riderAssigned: "تم تعيين السائق",
@@ -4179,6 +4198,14 @@ const ar: Messages = {
       confirmOffTitle: "هل تريد إخفاء الأسعار في كل المتجر؟",
       confirmOffDesc: "سيؤدي هذا إلى إخفاء أسعار المنتجات لجميع العملاء وتعطيل سلة التسوق.",
       confirmOffAction: "نعم، أخفِ الأسعار",
+    },
+    imagePlaceholder: {
+      title: "أثناء تحميل الصور",
+      desc: "ما يظهر مكان صور المنتجات والبانرات حتى يكتمل تحميلها.",
+      skeleton: "إطار رمادي",
+      skeletonDesc: "إطار رمادي بسيط بوميض هادئ.",
+      logo: "شعار المتجر",
+      logoDesc: "شعار المتجر باهتًا في وسط الإطار.",
     },
     productExtrasToggle: {
       title: "التبويبات والمنتجات المقترنة في صفحة المنتج",
@@ -4976,6 +5003,7 @@ const en: Messages = {
     priceDisabled: "Price display disabled",
     productExtrasShown: "Product detail tabs and frequently-bought section are visible",
     productExtrasHidden: "Product detail tabs and frequently-bought section are hidden",
+    imagePlaceholderSaved: "Image loading style saved",
     cashSurchargeSaved: "Cash on delivery fee saved",
     receiptSettingsSaved: "Receipt settings saved",
     riderAssigned: "Rider assigned",
@@ -5731,6 +5759,14 @@ const en: Messages = {
       confirmOffTitle: "Hide prices storewide?",
       confirmOffDesc: "This hides product prices for every customer and disables the cart.",
       confirmOffAction: "Yes, hide prices",
+    },
+    imagePlaceholder: {
+      title: "While images load",
+      desc: "What shows in place of product and banner photos until they finish loading.",
+      skeleton: "Grey frame",
+      skeletonDesc: "A plain grey frame with a soft pulse.",
+      logo: "Store logo",
+      logoDesc: "A faded store logo, centred in the frame.",
     },
     productExtrasToggle: {
       title: "Tabs & bought-together on product page",

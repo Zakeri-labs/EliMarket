@@ -4,6 +4,7 @@ import { Switch } from "@/components/ui/Switch";
 import { useStoreSettings } from "@/app/_hooks/use-store-settings";
 import { PriceVisibilityToggle } from "@/app/(admin)/_components/PriceVisibilityToggle";
 import { ProductDetailExtrasToggle } from "@/app/(admin)/_components/ProductDetailExtrasToggle";
+import { ImagePlaceholderSetting } from "@/app/(admin)/_components/ImagePlaceholderSetting";
 import { CashSurchargeSetting } from "@/app/(admin)/_components/CashSurchargeSetting";
 import { ReceiptSettings } from "@/app/(admin)/_components/ReceiptSettings";
 import { useState, type ReactNode } from "react";
@@ -147,6 +148,9 @@ export default function AdminSettingsPage() {
         <h2 className="text-base font-semibold text-foreground">{t("adminUi.storeSettings")}</h2>
         <PriceVisibilityToggle />
         <ProductDetailExtrasToggle />
+        <div className="border-t border-border pt-4">
+          <ImagePlaceholderSetting />
+        </div>
         <div className="border-t border-border pt-4">
           <CashSurchargeSetting />
         </div>

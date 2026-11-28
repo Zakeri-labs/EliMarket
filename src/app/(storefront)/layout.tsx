@@ -1,5 +1,6 @@
 import { StorefrontShell } from "@/app/(storefront)/_components/StorefrontShell";
 import { getStoreSettingsAction } from "@/app/_actions/settings-actions";
+import { SeedStoreSettings } from "@/app/_hooks/SeedStoreSettings";
 
 export default async function StorefrontLayout({
   children,
@@ -15,7 +16,9 @@ export default async function StorefrontLayout({
       className="flex min-h-0 flex-1 flex-col"
       data-hide-prices={settings.show_prices ? undefined : ""}
     >
-      <StorefrontShell storePhone={settings.receipt_store_phone ?? null}>{children}</StorefrontShell>
+      <SeedStoreSettings settings={settings}>
+        <StorefrontShell storePhone={settings.receipt_store_phone ?? null}>{children}</StorefrontShell>
+      </SeedStoreSettings>
     </div>
   );
 }

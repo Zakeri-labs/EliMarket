@@ -243,11 +243,15 @@ export type Store = {
   created_at: string;
 };
 
+export type ImagePlaceholderMode = "skeleton" | "logo";
+
 export type StoreSettings = {
   id: string;
   show_prices: boolean;
   /** Tabs + frequently-bought block on product detail pages */
   show_product_detail_extras: boolean;
+  /** What image slots show while a picture loads: grey shimmer or the store logo. */
+  image_placeholder: ImagePlaceholderMode;
   /** Amount added to the invoice total when the customer pays cash on delivery. */
   cash_surcharge: number;
   updated_at: string;

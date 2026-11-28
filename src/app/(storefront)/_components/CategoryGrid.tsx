@@ -58,7 +58,7 @@ export function CategoryGrid() {
               }}
               aria-busy={isSkeleton}
             >
-              {isSkeleton ? <span className="target absolute inset-0 z-10 !rounded-xl" aria-hidden /> : null}
+              {isSkeleton ? <SkeletonImage className="absolute inset-0 z-10 !rounded-xl" /> : null}
               <span className="relative flex h-[56px] w-[84px] shrink-0 items-center justify-center bg-transparent">
                 {isSkeleton ? (
                   <SkeletonImage />
