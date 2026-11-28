@@ -822,7 +822,6 @@ export default function AdminProductsPage() {
                   <label className="mb-1 block text-xs text-muted">
                     {t("admin.products.compareAtPriceLabel")}
                   </label>
-                  <p className="mb-1.5 text-[11px] leading-4 text-muted">{t("admin.products.compareAtHint")}</p>
                   <MoneyInput
                     name={field.name}
                     value={field.value}
@@ -833,7 +832,9 @@ export default function AdminProductsPage() {
                   />
                   {fieldState.error ? (
                     <p className="mt-1 text-xs text-red-600">{fieldState.error.message}</p>
-                  ) : null}
+                  ) : (
+                    <p className="mt-1 text-[11px] leading-4 text-muted">{t("admin.products.compareAtHint")}</p>
+                  )}
                 </div>
               )}
             />
