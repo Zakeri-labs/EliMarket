@@ -697,6 +697,7 @@ export type Messages = {
       validationSlug: string;
       validationPrice: string;
       validationCompareAt: string;
+      compareAtHint: string;
       validationCompareAtMin: string;
       aiStubDescription: string;
       aiStubCategorySuffix: string;
@@ -2218,7 +2219,8 @@ const fa: Messages = {
       validationName: "نام الزامی است",
       validationSlug: "اسلاگ الزامی است",
       validationPrice: "قیمت محصول را وارد کنید",
-      validationCompareAt: "قیمت قبل از تخفیف را وارد کنید",
+      validationCompareAt: "قیمت قبل از تخفیف معتبر نیست",
+      compareAtHint: "اختیاری. فقط برای تخفیف پر کنید؛ خالی یعنی بدون تخفیف و بدون قیمت خط‌خورده.",
       validationCompareAtMin: "قیمت قبل از تخفیف باید برابر یا بیشتر از قیمت فروش باشد",
       aiStubDescription: "{name} — محصول تازه و باکیفیت{category}.",
       aiStubCategorySuffix: " در دسته {category}",
@@ -3762,7 +3764,8 @@ const ar: Messages = {
       validationName: "الاسم مطلوب",
       validationSlug: "الرابط التعريفي مطلوب",
       validationPrice: "أدخل سعر المنتج",
-      validationCompareAt: "أدخل السعر قبل الخصم",
+      validationCompareAt: "السعر قبل الخصم غير صالح",
+      compareAtHint: "اختياري. املأه للخصم فقط؛ تركه فارغاً يعني بلا خصم وبلا سعر مشطوب.",
       validationCompareAtMin: "يجب أن يكون السعر قبل الخصم مساوياً أو أعلى من سعر البيع",
       aiStubDescription: "{name} — منتج طازج وعالي الجودة{category}.",
       aiStubCategorySuffix: " في فئة {category}",
@@ -5306,7 +5309,8 @@ const en: Messages = {
       validationName: "Name is required",
       validationSlug: "Slug is required",
       validationPrice: "Enter the product price",
-      validationCompareAt: "Enter the price before discount",
+      validationCompareAt: "Enter a valid price before discount",
+      compareAtHint: "Optional. Fill in only for a discount; leave empty for no discount and no struck-through price.",
       validationCompareAtMin: "Original price must be equal to or higher than the selling price",
       aiStubDescription: "{name} — fresh, high-quality product{category}.",
       aiStubCategorySuffix: " in {category} category",

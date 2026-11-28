@@ -27,7 +27,7 @@ const FLASH_DEAL_DATA: {
   name_ar: string;
   name_en: string;
   price: number;
-  compare_at_price: number;
+  compare_at_price: number | null;
   image_url: string;
 }[] = [
   {
@@ -36,7 +36,7 @@ const FLASH_DEAL_DATA: {
     name_ar: "موز (كيلو)",
     name_en: "Bananas (kg)",
     price: 0.45,
-    compare_at_price: 0.6,
+    compare_at_price: null,
     image_url: "/products/bananas-v4.png",
   },
   {
@@ -45,7 +45,7 @@ const FLASH_DEAL_DATA: {
     name_ar: "طماطم (كيلو)",
     name_en: "Tomatoes (kg)",
     price: 0.32,
-    compare_at_price: 0.4,
+    compare_at_price: null,
     image_url: "/products/tomatoes-v4.png",
   },
   {
@@ -54,7 +54,7 @@ const FLASH_DEAL_DATA: {
     name_ar: "حليب كامل الدسم ۲ لتر",
     name_en: "Milk Full Fat 2L",
     price: 0.65,
-    compare_at_price: 0.765,
+    compare_at_price: null,
     image_url: "/products/milk-2l-v4.png",
   },
   {
@@ -63,7 +63,7 @@ const FLASH_DEAL_DATA: {
     name_ar: "بيض ۱۵ قطعة",
     name_en: "Eggs 15 Pack",
     price: 4.1,
-    compare_at_price: 4.8,
+    compare_at_price: null,
     image_url: "/products/eggs-15-v4.png",
   },
   {
@@ -72,7 +72,7 @@ const FLASH_DEAL_DATA: {
     name_ar: "خبز ۵۰۰ غ",
     name_en: "Crusty Bread 500g",
     price: 0.95,
-    compare_at_price: 1.1,
+    compare_at_price: null,
     image_url: "/products/bread-loaf-v4.png",
   },
   {
@@ -81,7 +81,7 @@ const FLASH_DEAL_DATA: {
     name_ar: "صدر دجاج ۱ كيلو",
     name_en: "Chicken Breast 1kg",
     price: 3.85,
-    compare_at_price: 4.5,
+    compare_at_price: null,
     image_url: "/products/chicken-breast-v4.png",
   },
   {
@@ -90,7 +90,7 @@ const FLASH_DEAL_DATA: {
     name_ar: "عصير برتقال ۱ لتر",
     name_en: "Orange Juice 1L",
     price: 0.78,
-    compare_at_price: 0.92,
+    compare_at_price: null,
     image_url: "/products/orange-juice-v4.png",
   },
   {
@@ -99,7 +99,7 @@ const FLASH_DEAL_DATA: {
     name_ar: "رقائق بطاطس ۲۰۰ غ",
     name_en: "Potato Chips 200g",
     price: 0.55,
-    compare_at_price: 0.65,
+    compare_at_price: null,
     image_url: "/products/potato-chips-v4.png",
   },
 ];

@@ -24,8 +24,8 @@ export function HomeMobile() {
   const { t, locale, dir } = useTranslations();
   const { data: products, isPending, error } = useProducts();
   const catalog = useMemo(
-    () => (products?.length ? products : mockProducts(locale)),
-    [products, locale],
+    () => (isPending ? mockProducts(locale) : (products ?? [])),
+    [isPending, products, locale],
   );
 
   const [refine, setRefine] = useState<ShopRefine>(DEFAULT_REFINE);

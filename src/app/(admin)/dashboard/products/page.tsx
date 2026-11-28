@@ -251,11 +251,10 @@ export default function AdminProductsPage() {
             path: ["price"],
           });
         }
-        if (
-          data.compare_at_price == null ||
-          !Number.isFinite(data.compare_at_price) ||
-          data.compare_at_price <= 0
-        ) {
+        // Optional: left empty, the product has no discount and no struck-through price.
+        if (data.compare_at_price == null) {
+          // nothing to check
+        } else if (!Number.isFinite(data.compare_at_price) || data.compare_at_price <= 0) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: t("admin.products.validationCompareAt"),
@@ -371,7 +370,7 @@ export default function AdminProductsPage() {
       description_en: values.description_en?.trim() || null,
       image_url: gallery[0]?.image_url || null,
       blur_hash: gallery[0]?.blur_hash || null,
-      compare_at_price: values.compare_at_price as number,
+      compare_at_price: values.compare_at_price ?? null,
       images: gallery.filter((image) => image.image_url.trim()),
       features: features
         .map((feature) => ({
@@ -823,6 +822,7 @@ export default function AdminProductsPage() {
                   <label className="mb-1 block text-xs text-muted">
                     {t("admin.products.compareAtPriceLabel")}
                   </label>
+                  <p className="mb-1.5 text-[11px] leading-4 text-muted">{t("admin.products.compareAtHint")}</p>
                   <MoneyInput
                     name={field.name}
                     value={field.value}

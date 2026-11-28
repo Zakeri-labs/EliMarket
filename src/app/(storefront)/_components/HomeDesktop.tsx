@@ -28,7 +28,10 @@ export function HomeDesktop() {
   const { data: categories, isPending: categoriesPending } = useCategories();
 
   const categoryList = categories ?? [];
-  const catalog = products?.length ? products : mockProducts(locale);
+  const catalog = useMemo(
+    () => (isPending ? mockProducts(locale) : (products ?? [])),
+    [isPending, products, locale],
+  );
   const [refine, setRefine] = useState<ShopRefine>({
     inStock: true,
     onCampaign: false,
