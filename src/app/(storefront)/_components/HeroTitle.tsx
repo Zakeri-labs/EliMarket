@@ -1,6 +1,22 @@
 "use client";
 
+import { Fragment } from "react";
 import { useTranslations } from "@/i18n/use-translations";
+
+/** Show "&" as a plain upright ampersand — the italic serif's decorative "&" reads as a scribble. */
+function PlainAmpersand({ text }: { text: string }) {
+  const parts = text.split("&");
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 ? (
+        <span style={{ fontFamily: "var(--font-manrope), var(--font-inter), sans-serif", fontStyle: "normal", fontSize: "0.82em" }}>
+          &amp;
+        </span>
+      ) : null}
+      {part}
+    </Fragment>
+  ));
+}
 
 /** Mock-up headline: bold white Playfair first part, italic cream serif for the rest. */
 export function HeroTitle({ title }: { title: string }) {
@@ -24,7 +40,7 @@ export function HeroTitle({ title }: { title: string }) {
         }
         style={locale === "en" ? { fontFamily: "var(--font-playfair), serif" } : undefined}
       >
-        {title}
+        <PlainAmpersand text={title} />
       </h2>
     );
   }
@@ -33,14 +49,14 @@ export function HeroTitle({ title }: { title: string }) {
   return (
     <h2 className="mt-1 w-full max-w-xl text-start" style={{ fontFamily: "var(--font-playfair), serif" }}>
       <span className="block text-[clamp(30px,4.2vw,64px)] font-bold leading-[0.95] tracking-tight text-white">
-        {head}
+        <PlainAmpersand text={head} />
       </span>
       {tail ? (
         <span
           className="mt-1 block text-[clamp(30px,4.2vw,64px)] font-medium italic leading-[1.05] text-[#e8c99b]"
           style={{ fontFamily: "var(--font-cormorant), var(--font-playfair), serif" }}
         >
-          {tail}
+          <PlainAmpersand text={tail} />
         </span>
       ) : null}
     </h2>
