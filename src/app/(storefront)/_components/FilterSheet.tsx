@@ -153,7 +153,7 @@ export function FilterSheet({
                 {t("home.collectionsLabel")}
               </p>
               <div className="flex flex-wrap gap-2">
-                {pills.map((pill) => {
+                {pills.filter((pill) => pill.count > 0 || activePill === pill.id || pills.every((p) => p.count === 0)).map((pill) => {
                   const selected = activePill === pill.id;
                   return (
                     <button
@@ -181,12 +181,14 @@ export function FilterSheet({
                 checked={refine.inStock}
                 onChange={(value) => onRefineChange({ ...refine, inStock: value })}
               />
-              <ToggleRow
-                label={t("home.onCampaign")}
-                count={refineCounts.onCampaign}
-                checked={refine.onCampaign}
-                onChange={(value) => onRefineChange({ ...refine, onCampaign: value })}
-              />
+              {refineCounts.onCampaign > 0 || refine.onCampaign ? (
+                <ToggleRow
+                  label={t("home.onCampaign")}
+                  count={refineCounts.onCampaign}
+                  checked={refine.onCampaign}
+                  onChange={(value) => onRefineChange({ ...refine, onCampaign: value })}
+                />
+              ) : null}
               <ToggleRow
                 label={t("home.organic")}
                 count={refineCounts.organic}

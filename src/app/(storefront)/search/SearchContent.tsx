@@ -1,5 +1,6 @@
 "use client";
 
+import { useHasOffers } from "@/app/(storefront)/_hooks/use-has-offers";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -45,6 +46,7 @@ export function SearchContent() {
   const [sort, setSort] = useState<SortKey>((searchParams.get("sort") as SortKey) || "newest");
   const { data: products } = useProducts();
   const { t, dir } = useTranslations();
+  const hasOffers = useHasOffers();
 
   const { data: categories } = useQuery({
     queryKey: ["categories"],
@@ -248,15 +250,17 @@ export function SearchContent() {
                 />
               </div>
             </fieldset>
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={onSale}
-                disabled={Boolean(campaignParam)}
-                onChange={(e) => setOnSale(e.target.checked)}
-              />
-              {t("search.onSale")}
-            </label>
+            {hasOffers || onSale ? (
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={onSale}
+                  disabled={Boolean(campaignParam)}
+                  onChange={(e) => setOnSale(e.target.checked)}
+                />
+                {t("search.onSale")}
+              </label>
+            ) : null}
             <label className="block space-y-1.5 md:hidden">
               <span className="text-xs font-medium text-muted">{t("search.sortLabel")}</span>
               <Select

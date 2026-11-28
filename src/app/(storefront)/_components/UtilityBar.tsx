@@ -1,5 +1,6 @@
 "use client";
 
+import { useHasOffers } from "@/app/(storefront)/_hooks/use-has-offers";
 import Link from "next/link";
 import { useLocaleStore } from "@/app/_store/locale-store";
 import { LOCALE_SHORT, LOCALES } from "@/i18n/config";
@@ -11,6 +12,7 @@ import { Price } from "@/components/ui/Price";
 
 export function UtilityBar() {
   const { t, locale } = useTranslations();
+  const hasOffers = useHasOffers();
   const rich = useRichText();
   const setLocale = useLocaleStore((s) => s.setLocale);
 
@@ -24,9 +26,11 @@ export function UtilityBar() {
           <Link href="/about" className="hover:text-text-primary" suppressHydrationWarning>
             {t("nav.about")}
           </Link>
-          <Link href="/offers" className="hover:text-text-primary" suppressHydrationWarning>
-            {t("nav.offers")}
-          </Link>
+          {hasOffers ? (
+            <Link href="/offers" className="hover:text-text-primary" suppressHydrationWarning>
+              {t("nav.offers")}
+            </Link>
+          ) : null}
           <Link href="/blog" className="hover:text-text-primary" suppressHydrationWarning>
             {t("nav.blog")}
           </Link>

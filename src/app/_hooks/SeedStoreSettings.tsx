@@ -3,17 +3,28 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { StoreSettings } from "@/app/_types/database.types";
 
-const SeedContext = createContext<StoreSettings | null>(null);
+type Seed = { settings: StoreSettings; hasOffers: boolean };
+
+const SeedContext = createContext<Seed | null>(null);
 
 /**
- * Hands the server-read settings to useStoreSettings as initialData, so the
- * first paint already uses admin choices (e.g. the image loading style)
- * instead of the fallback defaults.
+ * Hands server-read values to the client so the first paint already matches them:
+ * store settings (e.g. the image loading style) and whether any offer is live.
  */
-export function SeedStoreSettings({ settings, children }: { settings: StoreSettings; children: ReactNode }) {
-  return <SeedContext.Provider value={settings}>{children}</SeedContext.Provider>;
+export function SeedStoreSettings({
+  settings,
+  hasOffers,
+  children,
+}: Seed & { children: ReactNode }) {
+  return <SeedContext.Provider value={{ settings, hasOffers }}>{children}</SeedContext.Provider>;
 }
 
 export function useSeededStoreSettings() {
-  return useContext(SeedContext);
+  return useContext(SeedContext)?.settings ?? null;
+}
+
+/** Server-known "is any offer live"; null outside the storefront. */
+export function useSeededHasOffers() {
+  const seed = useContext(SeedContext);
+  return seed ? seed.hasOffers : null;
 }

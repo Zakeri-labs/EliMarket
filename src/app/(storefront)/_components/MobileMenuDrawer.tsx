@@ -1,5 +1,6 @@
 "use client";
 
+import { useHasOffers } from "@/app/(storefront)/_hooks/use-has-offers";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
@@ -42,6 +43,7 @@ type MenuItem = {
 export function MobileMenuDrawer({ open, onOpenChange }: Props) {
   const pathname = usePathname();
   const { t, messages, locale } = useTranslations();
+  const hasOffers = useHasOffers();
   const session = useAuthStore((s) => s.session);
   const authStatus = useAuthStore((s) => s.status);
   const cartCount = useCartStore((s) => s.items.reduce((sum, i) => sum + i.quantity, 0));
@@ -54,7 +56,7 @@ export function MobileMenuDrawer({ open, onOpenChange }: Props) {
     { href: "/orders", label: t("nav.orders"), icon: ClipboardList },
     { href: "/favourites", label: t("account.favouritesLabel"), icon: Heart },
     { href: "/about", label: t("nav.about"), icon: Info },
-    { href: "/offers", label: t("nav.offers"), icon: Percent },
+    ...(hasOffers ? [{ href: "/offers", label: t("nav.offers"), icon: Percent }] : []),
     { href: "/blog", label: t("nav.blog"), icon: Newspaper },
     { href: "/contact", label: t("nav.contact"), icon: Phone },
     { href: "/addresses", label: t("account.addressesLabel"), icon: MapPin },

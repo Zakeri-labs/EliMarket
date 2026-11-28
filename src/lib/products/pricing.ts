@@ -36,6 +36,11 @@ export function productDiscountBadge(
   return percent != null ? `${percent}%` : null;
 }
 
+/** A product is on promotion when it is in a live campaign or has a compare-at price above its price. */
+export function isPromoProduct(product: Product): boolean {
+  return Boolean(product.campaign) || productCompareAtPrice(product) != null;
+}
+
 export function isFlashDealProduct(product: Product): boolean {
   return productDiscountPercent(product) != null;
 }

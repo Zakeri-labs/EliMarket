@@ -78,7 +78,7 @@ export function HomeFilterBar({
         </span>
       )}
       <div className="no-scrollbar flex h-8 min-w-0 flex-1 items-center gap-2 overflow-x-auto">
-        {pills.map((pill) => {
+        {pills.filter((pill) => isSkeleton || pill.count > 0 || active === pill.id).map((pill) => {
           const selected = active === pill.id;
           return (
             <button

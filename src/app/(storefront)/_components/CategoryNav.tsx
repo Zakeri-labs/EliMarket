@@ -1,5 +1,6 @@
 "use client";
 
+import { useHasOffers } from "@/app/(storefront)/_hooks/use-has-offers";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCategories } from "@/app/(storefront)/_hooks/use-categories";
@@ -22,6 +23,7 @@ const NAV_SLUGS = [
 export function CategoryNav() {
   const pathname = usePathname();
   const { t, locale } = useTranslations();
+  const hasOffers = useHasOffers();
   const { data: categories } = useCategories();
 
   const catalog = topLevelCategories(categories ?? []);
@@ -62,9 +64,11 @@ export function CategoryNav() {
             );
           })}
         </nav>
-        <Link href="/offers" className="ms-auto text-sm text-accent-gold">
-          {t("home.flashDeals")}
-        </Link>
+        {hasOffers ? (
+          <Link href="/offers" className="ms-auto text-sm text-accent-gold">
+            {t("home.flashDeals")}
+          </Link>
+        ) : null}
       </div>
     </div>
   );

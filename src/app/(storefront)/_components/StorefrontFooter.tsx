@@ -1,5 +1,6 @@
 "use client";
 
+import { useHasOffers } from "@/app/(storefront)/_hooks/use-has-offers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
@@ -34,12 +35,13 @@ export function StorefrontFooter({
   className?: string;
 }) {
   const { t, locale } = useTranslations();
+  const hasOffers = useHasOffers();
   const phone = storePhone?.trim() ?? "";
 
   const shopLinks: FooterLink[] = [
     { href: "/", label: t("nav.home") },
     { href: "/categories", label: t("nav.categories") },
-    { href: "/offers", label: t("nav.offers") },
+    ...(hasOffers ? [{ href: "/offers", label: t("nav.offers") }] : []),
     { href: "/blog", label: t("nav.blog") },
   ];
   const helpLinks: FooterLink[] = [

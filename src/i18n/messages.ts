@@ -33,17 +33,10 @@ export type Messages = {
     heroTitle: string;
     heroSubtitle: string;
     heroCta: string;
-    heroSlide2Badge: string;
-    heroSlide2Title: string;
-    heroSlide2Subtitle: string;
-    heroSlide3Badge: string;
-    heroSlide3Title: string;
-    heroSlide3Subtitle: string;
     heroCarouselLabel: string;
     heroPrev: string;
     heroNext: string;
     heroGoToSlide: string;
-    campaignPercentOff: string;
     campaignFixedOff: string;
     flashDeals: string;
     flashEnds: string;
@@ -85,7 +78,6 @@ export type Messages = {
     pillLocal: string;
     browseDeals: string;
     heroDesktopTitle: string;
-    heroDesktopSubtitle: string;
     allCategories: string;
     filtersTitle: string;
     resetAll: string;
@@ -1343,18 +1335,9 @@ export type Messages = {
     title: string;
     subtitle: string;
     activeDeals: string;
-    weeklySpecials: string;
-    weeklySpecialsDesc: string;
     freeDelivery: string;
-    freeDeliveryDesc: string;
     freshDaily: string;
     freshDailyDesc: string;
-    bulkDiscount: string;
-    bulkDiscountDesc: string;
-    firstOrder: string;
-    firstOrderDesc: string;
-    loyaltyProgram: string;
-    loyaltyProgramDesc: string;
     browseCta: string;
     noOffers: string;
     validUntil: string;
@@ -1511,17 +1494,10 @@ const fa: Messages = {
     heroTitle: "هر چه لازم داری،\nامروز دم در خانه‌ات",
     heroSubtitle: "سفارش بده، همان روز دم در تحویل بگیر",
     heroCta: "همین حالا سفارش بده",
-    heroSlide2Badge: "تخفیف‌های هفته",
-    heroSlide2Title: "میوه و سبزی تازه با قیمت کمتر",
-    heroSlide2Subtitle: "تا ۲۵٪ تخفیف روی اقلام منتخب این هفته",
-    heroSlide3Badge: "ارسال رایگان",
-    heroSlide3Title: "اولین سفارشت مهمان ماست",
-    heroSlide3Subtitle: "ارسال رایگان برای خریدهای بالای ۱۰ OMR",
     heroCarouselLabel: "بنرهای فروشگاه",
     heroPrev: "اسلاید قبلی",
     heroNext: "اسلاید بعدی",
     heroGoToSlide: "رفتن به اسلاید {n}",
-    campaignPercentOff: "{value}٪ تخفیف",
     campaignFixedOff: "{value} OMR تخفیف",
     flashDeals: "پیشنهاد لحظه‌ای",
     flashEnds: "پایان: ۰۲:۴۵:۱۸",
@@ -1563,7 +1539,6 @@ const fa: Messages = {
     pillLocal: "تولید محلی",
     browseDeals: "مشاهده پیشنهادها",
     heroDesktopTitle: "تازه‌های ضروری، دم در خانه",
-    heroDesktopSubtitle: "تا {highlight} تخفیف روی اقلام روزانه",
     allCategories: "همه دسته‌ها",
     filtersTitle: "فیلترها",
     resetAll: "بازنشانی همه",
@@ -2904,18 +2879,9 @@ const fa: Messages = {
     title: "پیشنهادها و تخفیف‌ها",
     subtitle: "بهترین فرصت‌های خرید را از دست ندهید",
     activeDeals: "تخفیف‌های فعال",
-    weeklySpecials: "تخفیف‌های هفتگی",
-    weeklySpecialsDesc: "هر هفته محصولات منتخب با تخفیف ویژه. بررسی کنید و صرفه‌جویی کنید!",
     freeDelivery: "ارسال رایگان",
-    freeDeliveryDesc: "برای سفارش‌های بالای ۱۰ OMR، هزینه ارسال رایگان است.",
     freshDaily: "محصولات تازه روزانه",
     freshDailyDesc: "میوه و سبزیجات تازه هر روز مستقیم از مزرعه به فروشگاه می‌رسد.",
-    bulkDiscount: "تخفیف خرید عمده",
-    bulkDiscountDesc: "با خرید بیشتر، بیشتر صرفه‌جویی کنید. تخفیف‌های ویژه برای خرید عمده.",
-    firstOrder: "هدیه اولین سفارش",
-    firstOrderDesc: "اولین سفارش شما با ارسال رایگان و ۱۰٪ تخفیف همراه است.",
-    loyaltyProgram: "باشگاه مشتریان",
-    loyaltyProgramDesc: "با هر خرید امتیاز جمع کنید و از تخفیف‌های اختصاصی بهره‌مند شوید.",
     browseCta: "مشاهده محصولات",
     noOffers: "در حال حاضر پیشنهاد فعالی وجود ندارد.",
     validUntil: "معتبر تا {date}",
@@ -3072,17 +3038,10 @@ const ar: Messages = {
     heroTitle: "كل ما تحتاجه،\nاليوم عند بابك",
     heroSubtitle: "اطلب الآن واستلم إلى باب منزلك في نفس اليوم",
     heroCta: "اطلب الآن",
-    heroSlide2Badge: "عروض الأسبوع",
-    heroSlide2Title: "خضار وفواكه طازجة بأقل سعر",
-    heroSlide2Subtitle: "خصم حتى 25٪ على منتجات مختارة هذا الأسبوع",
-    heroSlide3Badge: "توصيل مجاني",
-    heroSlide3Title: "أول طلب لك علينا",
-    heroSlide3Subtitle: "توصيل مجاني للطلبات فوق ١٠ ريالات عمانية",
     heroCarouselLabel: "بانرات المتجر",
     heroPrev: "الشريحة السابقة",
     heroNext: "الشريحة التالية",
     heroGoToSlide: "الانتقال إلى الشريحة {n}",
-    campaignPercentOff: "خصم {value}٪",
     campaignFixedOff: "خصم {value} ر.ع.",
     flashDeals: "عروض لحظية",
     flashEnds: "ينتهي: ٠٢:٤٥:١٨",
@@ -3124,7 +3083,6 @@ const ar: Messages = {
     pillLocal: "منتج محلي",
     browseDeals: "تصفح العروض",
     heroDesktopTitle: "أساسيات طازجة، تصلك إلى بابك",
-    heroDesktopSubtitle: "وفّر حتى {highlight} على المستلزمات اليومية",
     allCategories: "كل الفئات",
     filtersTitle: "التصفية",
     resetAll: "إعادة ضبط الكل",
@@ -4465,18 +4423,9 @@ const ar: Messages = {
     title: "العروض والخصومات",
     subtitle: "لا تفوّت أفضل فرص التسوق",
     activeDeals: "العروض الفعّالة",
-    weeklySpecials: "عروض الأسبوع",
-    weeklySpecialsDesc: "كل أسبوع منتجات مختارة بخصومات مميزة. تصفّح ووفّر!",
     freeDelivery: "توصيل مجاني",
-    freeDeliveryDesc: "للطلبات فوق ١٠ ريال عماني، التوصيل مجاني.",
     freshDaily: "منتجات طازجة يوميًا",
     freshDailyDesc: "فواكه وخضروات طازجة تصل يوميًا من المزرعة إلى المتجر.",
-    bulkDiscount: "خصم الشراء بالجملة",
-    bulkDiscountDesc: "اشترِ أكثر ووفّر أكثر. خصومات خاصة للشراء بالجملة.",
-    firstOrder: "هدية الطلب الأول",
-    firstOrderDesc: "طلبك الأول بتوصيل مجاني وخصم ١٠٪.",
-    loyaltyProgram: "برنامج الولاء",
-    loyaltyProgramDesc: "اجمع نقاطًا مع كل عملية شراء واستمتع بخصومات حصرية.",
     browseCta: "تصفّح المنتجات",
     noOffers: "لا توجد عروض فعّالة حاليًا.",
     validUntil: "صالح حتى {date}",
@@ -4633,17 +4582,10 @@ const en: Messages = {
     heroTitle: "Whatever you need,\nat your door today",
     heroSubtitle: "Order now, delivered to your door the same day",
     heroCta: "Shop groceries",
-    heroSlide2Badge: "Deals of the week",
-    heroSlide2Title: "Fresh produce for less",
-    heroSlide2Subtitle: "Up to 25% off hand-picked items this week",
-    heroSlide3Badge: "Free delivery",
-    heroSlide3Title: "Your first order is on us",
-    heroSlide3Subtitle: "Free delivery on orders over 10 OMR",
     heroCarouselLabel: "Store banners",
     heroPrev: "Previous slide",
     heroNext: "Next slide",
     heroGoToSlide: "Go to slide {n}",
-    campaignPercentOff: "{value}% off",
     campaignFixedOff: "{value} OMR off",
     flashDeals: "Flash Deals",
     flashEnds: "Ends: 02:45:18",
@@ -4685,7 +4627,6 @@ const en: Messages = {
     pillLocal: "Local produce",
     browseDeals: "Browse deals",
     heroDesktopTitle: "Fresh essentials, delivered to you",
-    heroDesktopSubtitle: "Save up to {highlight} on daily basics.",
     allCategories: "All categories",
     filtersTitle: "Filters",
     resetAll: "Reset all",
@@ -6026,18 +5967,9 @@ const en: Messages = {
     title: "Offers & Deals",
     subtitle: "Don't miss our best shopping opportunities",
     activeDeals: "Active Deals",
-    weeklySpecials: "Weekly Specials",
-    weeklySpecialsDesc: "Selected products at special prices every week. Browse and save!",
     freeDelivery: "Free Delivery",
-    freeDeliveryDesc: "Free delivery on orders over 10 OMR.",
     freshDaily: "Fresh Daily Produce",
     freshDailyDesc: "Fresh fruits and vegetables delivered daily from the farm to our store.",
-    bulkDiscount: "Bulk Discounts",
-    bulkDiscountDesc: "Buy more, save more. Special discounts on bulk purchases.",
-    firstOrder: "First Order Gift",
-    firstOrderDesc: "Your first order comes with free delivery and 10% off.",
-    loyaltyProgram: "Loyalty Program",
-    loyaltyProgramDesc: "Earn points with every purchase and enjoy exclusive discounts.",
     browseCta: "Browse Products",
     noOffers: "No active offers at the moment.",
     validUntil: "Valid until {date}",

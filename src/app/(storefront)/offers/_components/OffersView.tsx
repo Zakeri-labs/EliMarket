@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ShoppingBag } from "lucide-react";
 import { useMemo } from "react";
 import { cn } from "@/app/utils/cn";
 import { useProducts } from "@/app/(storefront)/_hooks/use-products";
@@ -19,6 +21,7 @@ export function OffersView() {
   const { t, dir, locale, messages: m } = useTranslations();
   const { data: products, isPending } = useProducts();
   const isSkeleton = isPending;
+  const router = useRouter();
   const bannerSrc = locale === "en" ? "/offerltr.png" : "/offerrtl.png";
 
   const { deals, endsAt, viewAllHref } = useMemo(() => {
@@ -49,6 +52,21 @@ export function OffersView() {
       uniqueCampaigns.length === 1 ? campaignSearchPath(uniqueCampaigns[0]) : "/search?sale=1";
     return { deals: nextDeals, endsAt: nextEndsAt, viewAllHref: nextHref };
   }, [isSkeleton, locale, products]);
+
+  // No live promotion: a quiet empty state, without the promotional banner or "deals" wording.
+  if (!isSkeleton && deals.length === 0) {
+    return (
+      <main dir={dir} className="flex min-h-[40vh] flex-col items-center justify-center px-4 py-16 text-center">
+        <span className="mb-5 flex size-14 items-center justify-center rounded-full border border-border bg-surface text-text-secondary" aria-hidden>
+          <ShoppingBag className="size-6" />
+        </span>
+        <h1 className="max-w-sm text-base font-medium leading-7 text-text-primary" style={{ fontFamily: "var(--font-manrope), var(--font-inter), sans-serif" }}>{m.offers.noOffers}</h1>
+        <Button size="md" className="mt-6" onClick={() => router.push("/categories")}>
+          {m.offers.browseCta}
+        </Button>
+      </main>
+    );
+  }
 
   return (
     <main dir={dir} className="py-8 md:py-12">

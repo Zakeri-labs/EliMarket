@@ -14,21 +14,5 @@ export function mockHeroSlides(locale: Locale): HeroSlide[] {
       ctaHref: "/categories",
       imageUrl: "/icon.png",
     },
-    {
-      id: "mock-2",
-      badge: h.heroSlide2Badge,
-      title: h.heroSlide2Title,
-      subtitle: h.heroSlide2Subtitle,
-      ctaLabel: h.heroCta,
-      ctaHref: "/categories",
-    },
-    {
-      id: "mock-3",
-      badge: h.heroSlide3Badge,
-      title: h.heroSlide3Title,
-      subtitle: h.heroSlide3Subtitle,
-      ctaLabel: h.heroCta,
-      ctaHref: "/search",
-    },
   ];
 }

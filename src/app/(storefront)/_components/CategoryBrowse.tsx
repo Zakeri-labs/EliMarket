@@ -1,5 +1,6 @@
 "use client";
 
+import { useHasOffers } from "@/app/(storefront)/_hooks/use-has-offers";
 import { mockCategories } from "@/app/(storefront)/_mocks/category-mock";
 import Link from "next/link";
 import { useState } from "react";
@@ -26,6 +27,7 @@ const fieldClass =
 
 export function CategoryBrowse({ slug }: Props) {
   const { t, locale, dir } = useTranslations();
+  const hasOffers = useHasOffers();
   const { data: categories, isPending } = useCategories();
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -104,14 +106,16 @@ export function CategoryBrowse({ slug }: Props) {
                 />
               </div>
             </fieldset>
-            <label className="flex items-center gap-2 text-sm">
-              <input
-                type="checkbox"
-                checked={onSale}
-                onChange={(e) => setOnSale(e.target.checked)}
-              />
-              {t("search.onSale")}
-            </label>
+            {hasOffers || onSale ? (
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={onSale}
+                  onChange={(e) => setOnSale(e.target.checked)}
+                />
+                {t("search.onSale")}
+              </label>
+            ) : null}
             <label className="block space-y-1.5">
               <span className="text-xs font-medium text-muted">{t("search.sortLabel")}</span>
               <Select

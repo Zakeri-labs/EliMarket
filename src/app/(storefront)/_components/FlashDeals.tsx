@@ -1,5 +1,6 @@
 "use client";
 
+import { useHasOffers } from "@/app/(storefront)/_hooks/use-has-offers";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useMemo } from "react";
@@ -22,6 +23,7 @@ export function FlashDeals({ limit, hideViewAll = false }: Props) {
   const { data: products, isPending } = useProducts();
   const { t, dir, locale } = useTranslations();
   const isSkeleton = isPending;
+  const hasOffers = useHasOffers();
   const dealCount = limit ?? HOME_DEAL_COUNT;
 
   const { deals, viewAllHref } = useMemo(() => {
@@ -58,25 +60,9 @@ export function FlashDeals({ limit, hideViewAll = false }: Props) {
     return { deals: nextDeals, endsAt: nextEndsAt, viewAllHref };
   }, [dealCount, isSkeleton, locale, products]);
 
-  if (!isSkeleton && deals.length === 0) {
-    return (
-      <section dir={dir} className="invisible pointer-events-none" aria-hidden>
-        <div className="mb-4 flex h-7 items-center justify-between gap-2">
-          <div className="h-6 w-28 rounded bg-transparent" />
-          <div className="h-5 w-16 rounded bg-transparent" />
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-          {Array.from({ length: Math.min(dealCount, 5) }, (_, i) => (
-            <div key={i}>
-              <div className="aspect-square w-full" />
-              <div className="mt-2 min-h-8" />
-              <div className="mt-1.5 min-h-8" />
-            </div>
-          ))}
-        </div>
-      </section>
-    );
-  }
+  // No live promotion → no deals row at all (it returns when an offer is added in admin).
+  // While products load, trust the server's answer so the row never flashes in and then collapses.
+  if (!hasOffers || (!isSkeleton && deals.length === 0)) return null;
 
   return (
     <section dir={dir}>
