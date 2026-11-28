@@ -1,7 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { createClient } from "@/core/supabase/server";
+import { getCachedStoreSettingsRow, STORE_SETTINGS_ID, STOREFRONT_LAYOUT_TAG } from "@/lib/storefront/layout-data";
 import { requireAdmin } from "@/core/supabase/auth-helpers";
 import { actionErrorMessage } from "@/i18n/action-error";
 import { serverT } from "@/i18n/server";
@@ -11,7 +12,7 @@ import { roundMoney } from "@/config/brand";
 import { withDeadlockRetry } from "@/lib/supabase/retry-deadlock";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-const SETTINGS_ID = "default";
+const SETTINGS_ID = STORE_SETTINGS_ID;
 
 const DEFAULT_SETTINGS: StoreSettings = {
   id: SETTINGS_ID,
@@ -53,7 +54,10 @@ async function updateStoreSettingsRow(
       .maybeSingle();
 
     if (error) throw error;
-    if (data) return { ...DEFAULT_SETTINGS, ...data } as StoreSettings;
+    if (data) {
+      updateTag(STOREFRONT_LAYOUT_TAG);
+      return { ...DEFAULT_SETTINGS, ...data } as StoreSettings;
+    }
 
     const { data: inserted, error: insertError } = await supabase
       .from("store_settings")
@@ -68,20 +72,26 @@ async function updateStoreSettingsRow(
       .single();
 
     if (insertError) throw insertError;
+    updateTag(STOREFRONT_LAYOUT_TAG);
     return { ...DEFAULT_SETTINGS, ...inserted } as StoreSettings;
   });
 }
 
-export async function getStoreSettingsAction() {
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
-      .from("store_settings")
-      .select("*")
-      .eq("id", SETTINGS_ID)
-      .maybeSingle();
+async function readSettingsRowFresh() {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("store_settings")
+    .select("*")
+    .eq("id", SETTINGS_ID)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
+}
 
-    if (error) throw error;
+export async function getStoreSettingsAction(options?: { fresh?: boolean }) {
+  try {
+    // Checkout passes fresh: money and cart gating must never use a cached row.
+    const data = options?.fresh ? await readSettingsRowFresh() : await getCachedStoreSettingsRow();
 
     const settings: StoreSettings = data
       ? { ...DEFAULT_SETTINGS, ...data }

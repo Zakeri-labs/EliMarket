@@ -1,8 +1,7 @@
 import { StorefrontShell } from "@/app/(storefront)/_components/StorefrontShell";
-import { getStoreSettingsAction } from "@/app/_actions/settings-actions";
 import { SeedStoreSettings } from "@/app/_hooks/SeedStoreSettings";
-import { createClient } from "@/core/supabase/server";
-import { hasLiveOffers } from "@/lib/campaigns/has-live-offers";
+import { getStoreSettingsAction } from "@/app/_actions/settings-actions";
+import { getCachedHasLiveOffers } from "@/lib/storefront/layout-data";
 
 export default async function StorefrontLayout({
   children,
@@ -11,10 +10,9 @@ export default async function StorefrontLayout({
   // already knows whether prices are hidden. The client hook still refreshes
   // it, but without this the storefront would render prices and then strip
   // them once the client-side settings query resolves (a visible flash).
-  const supabase = await createClient();
   const [{ data: settings }, hasOffers] = await Promise.all([
     getStoreSettingsAction(),
-    hasLiveOffers(supabase).catch(() => false),
+    getCachedHasLiveOffers().catch(() => false),
   ]);
 
   return (

@@ -143,7 +143,7 @@ export async function createOrderAction(payload: {
       throw new Error(await serverT("errors.emailInvalid"));
     }
 
-    const settingsResult = await getStoreSettingsAction();
+    const settingsResult = await getStoreSettingsAction({ fresh: true });
     if (!settingsResult.data?.show_prices) {
       throw new Error(await serverT("errors.cartDisabled"));
     }
