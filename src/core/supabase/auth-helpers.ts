@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createClient } from "@/core/supabase/server";
 import type { ClientSession } from "@/app/_types/auth.types";
 import type { Profile, UserRole } from "@/app/_types/database.types";
@@ -12,18 +13,28 @@ export async function getCurrentUser() {
   return user;
 }
 
-export async function getCurrentProfile() {
+/**
+ * The signed-in user's id, verified from the session JWT. Tokens are ES256, so getClaims()
+ * checks the signature locally against the cached JWKS instead of calling the Auth server
+ * (getUser), which cost one Supabase round trip per check. Cached for the request, so
+ * requireAuth/requireAdmin/getCurrentProfile share one verification.
+ */
+const verifiedUserId = cache(async (): Promise<string | null> => {
   const supabase = await createClient();
-  const user = await getCurrentUser();
-  if (!user) return null;
+  const { data, error } = await supabase.auth.getClaims();
+  if (error) return null;
+  return data?.claims?.sub ?? null;
+});
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("*")
-    .eq("id", user.id)
-    .maybeSingle();
-
+const profileById = cache(async (id: string): Promise<Profile | null> => {
+  const supabase = await createClient();
+  const { data: profile } = await supabase.from("profiles").select("*").eq("id", id).maybeSingle();
   return profile as Profile | null;
+});
+
+export async function getCurrentProfile() {
+  const id = await verifiedUserId();
+  return id ? profileById(id) : null;
 }
 
 export function mapProfileToSession(
@@ -43,12 +54,13 @@ export function mapProfileToSession(
   };
 }
 
+/** Callers only use user.id; the full user record is getCurrentUser(). */
 export async function requireAuth() {
   const supabase = await createClient();
-  const user = await getCurrentUser();
-  if (!user) throw new Error("Unauthorized");
-  const profile = await getCurrentProfile();
-  return { supabase, user, profile };
+  const id = await verifiedUserId();
+  if (!id) throw new Error("Unauthorized");
+  const profile = await profileById(id);
+  return { supabase, user: { id }, profile };
 }
 
 export async function requireAdmin() {
