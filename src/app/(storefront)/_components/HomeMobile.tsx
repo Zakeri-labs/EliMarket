@@ -1,5 +1,8 @@
 "use client";
 
+import { BrandsStrip } from "@/app/(storefront)/_components/BrandsStrip";
+import { BrandCountryFilters } from "@/app/(storefront)/_components/BrandCountryFilters";
+import { productOriginCode } from "@/app/(storefront)/_components/OriginFlag";
 import { useMemo, useState } from "react";
 import { useProducts } from "@/app/(storefront)/_hooks/use-products";
 import { CategoryGrid } from "@/app/(storefront)/_components/CategoryGrid";
@@ -32,6 +35,8 @@ export function HomeMobile() {
   const [pill, setPill] = useState<HomePill | null>(null);
   const [sort, setSort] = useState<SortKey>("newest");
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [brandId, setBrandId] = useState<string | null>(null);
+  const [country, setCountry] = useState<string | null>(null);
 
   const togglePill = (id: HomePill) =>
     setPill((current) => (current === id ? null : id));
@@ -40,6 +45,8 @@ export function HomeMobile() {
     setRefine(DEFAULT_REFINE);
     setPill(null);
     setSort("newest");
+    setBrandId(null);
+    setCountry(null);
   };
 
   const pills = useMemo(() => {
@@ -61,14 +68,14 @@ export function HomeMobile() {
   }, [catalog]);
 
   const filtered = useMemo(() => {
-    const next = applyHomeFilters(catalog, { ...refine, pill });
+    const next = applyHomeFilters(catalog, { ...refine, pill, brandId, country, originOf: productOriginCode });
     return [...next].sort((a, b) => {
       if (sort === "price-asc") return Number(a.price) - Number(b.price);
       if (sort === "price-desc") return Number(b.price) - Number(a.price);
       if (pill === "bestsellers") return b.stock - a.stock;
       return b.created_at.localeCompare(a.created_at);
     });
-  }, [catalog, refine, pill, sort]);
+  }, [catalog, refine, pill, sort, brandId, country]);
 
   const refineCounts = useMemo(
     () => ({
@@ -80,7 +87,7 @@ export function HomeMobile() {
   );
 
   const activeFilterCount =
-    Number(refine.inStock) + Number(refine.onCampaign) + Number(refine.organic);
+    Number(refine.inStock) + Number(refine.onCampaign) + Number(refine.organic) + Number(Boolean(brandId)) + Number(Boolean(country));
 
   return (
     <div className="space-y-6 py-4">
@@ -90,6 +97,7 @@ export function HomeMobile() {
       </div>
       <HeroCarousel />
       <CategoryGrid />
+      <BrandsStrip />
       <div dir={dir}>
         <StoreClock layout="inline" />
       </div>
@@ -137,6 +145,9 @@ export function HomeMobile() {
         refineCounts={refineCounts}
         resultCount={filtered.length}
         onReset={resetFilters}
+        extra={
+          <BrandCountryFilters layout="sheet" products={catalog} brandId={brandId} onBrand={setBrandId} country={country} onCountry={setCountry} />
+        }
       />
     </div>
   );

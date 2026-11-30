@@ -66,7 +66,10 @@ export type Category = {
 
 export type Brand = {
   id: string;
+  /** Persian / default name. */
   name: string;
+  name_en?: string | null;
+  name_ar?: string | null;
   slug: string;
   logo_url: string | null;
   sort_order: number;
@@ -196,6 +199,8 @@ export type Product = {
   sku: string | null;
   parent_product_id: string | null;
   variant_label: string | null;
+  /** ISO 3166-1 alpha-2 country of origin, e.g. "IN". */
+  origin_country?: string | null;
   generation_status: ProductGenerationStatus | null;
   generation_error: string | null;
   category?: Category | null;
@@ -213,6 +218,10 @@ export type ProductVariantOption = {
   compare_at_price: number | null;
   stock: number;
   currency: string;
+  origin_country: string | null;
+  brand_id: string | null;
+  image_url: string | null;
+  brand: Pick<Brand, "id" | "name" | "name_en" | "name_ar" | "logo_url"> | null;
 };
 
 export type ProductReview = {

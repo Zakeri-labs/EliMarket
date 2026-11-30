@@ -1,5 +1,8 @@
 "use client";
 
+import { BrandsStrip } from "@/app/(storefront)/_components/BrandsStrip";
+import { BrandCountryFilters } from "@/app/(storefront)/_components/BrandCountryFilters";
+import { productOriginCode } from "@/app/(storefront)/_components/OriginFlag";
 import { useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { useProducts } from "@/app/(storefront)/_hooks/use-products";
@@ -39,6 +42,8 @@ export function HomeDesktop() {
   });
   const [pill, setPill] = useState<HomePill | null>(null);
   const [sort, setSort] = useState<SortKey>("newest");
+  const [brandId, setBrandId] = useState<string | null>(null);
+  const [country, setCountry] = useState<string | null>(null);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
 
   const selectedCategoryIds = useMemo(() => {
@@ -83,6 +88,9 @@ export function HomeDesktop() {
       pill,
       categoryIds: selectedCategoryIds,
       categorySlugs: selectedCategorySlugs,
+      brandId,
+      country,
+      originOf: productOriginCode,
     });
     return [...next].sort((a, b) => {
       if (sort === "price-asc") return Number(a.price) - Number(b.price);
@@ -90,7 +98,7 @@ export function HomeDesktop() {
       if (pill === "bestsellers") return b.stock - a.stock;
       return b.created_at.localeCompare(a.created_at);
     });
-  }, [catalog, refine, pill, sort, selectedCategoryIds, selectedCategorySlugs]);
+  }, [catalog, refine, pill, sort, selectedCategoryIds, selectedCategorySlugs, brandId, country]);
 
   /* English: force LTR so sidebar stays physical LEFT (260px column).
      fa/ar: RTL so sidebar sits on the inline-start (right). */
@@ -110,6 +118,7 @@ export function HomeDesktop() {
       />
       <div className="min-w-0 flex-1 space-y-8">
         <HeroBanner />
+        {!selectedCategoryId && <BrandsStrip />}
         <HomeFilterBar
           pills={pills}
           active={pill}
@@ -117,6 +126,11 @@ export function HomeDesktop() {
           sort={sort}
           onSort={setSort}
           isSkeleton={isPending}
+          extra={
+            isPending ? null : (
+              <BrandCountryFilters products={catalog} brandId={brandId} onBrand={setBrandId} country={country} onCountry={setCountry} />
+            )
+          }
         />
         {!selectedCategoryId && <FlashDeals limit={5} />}
         <section id="home-product-grid" className="scroll-mt-40">
@@ -124,12 +138,14 @@ export function HomeDesktop() {
             <h2 className="text-start text-lg font-semibold">
               {selectedCategoryName ?? t("home.allProducts")}
             </h2>
-            {selectedCategoryId || pill ? (
+            {selectedCategoryId || pill || brandId || country ? (
               <button
                 type="button"
                 onClick={() => {
                   setSelectedCategoryId(null);
                   setPill(null);
+                  setBrandId(null);
+                  setCountry(null);
                 }}
                 className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-accent-gold"
               >

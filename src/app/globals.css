@@ -948,6 +948,53 @@ html.admin-lock-scroll body {
   }
 }
 
+/* T08 — waving country-of-origin flag (src/components/ui/WavingFlag.tsx). */
+@keyframes flag-ripple {
+  0%,
+  100% {
+    transform: translateY(calc(var(--flag-amp, 2px) * -1));
+  }
+  50% {
+    transform: translateY(var(--flag-amp, 2px));
+  }
+}
+@keyframes flag-fold {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.waving-flag__strip {
+  background-repeat: no-repeat;
+  will-change: transform;
+  animation: flag-ripple 2s ease-in-out infinite;
+}
+.waving-flag__shade {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.16) 12%,
+    rgba(0, 0, 0, 0.14) 25%,
+    rgba(255, 255, 255, 0) 37%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(0, 0, 0, 0.16) 62%,
+    rgba(255, 255, 255, 0) 75%,
+    rgba(255, 255, 255, 0.15) 87%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  mix-blend-mode: overlay;
+  animation: flag-fold 3.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .waving-flag__strip,
+  .waving-flag__shade {
+    animation: none;
+  }
+}
+
 /* Leaflet's internal panes/controls use z-index up to 1000; contain them in
    their own stacking context so a map never paints over drawers, menus or
    modals (e.g. the mobile admin sidebar). */

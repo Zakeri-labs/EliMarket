@@ -17,6 +17,7 @@ export type Messages = {
     signIn: string;
     blog: string;
     offers: string;
+    brands: string;
     contact: string;
     about: string;
   };
@@ -49,6 +50,9 @@ export type Messages = {
     discountOff: string;
     viewAll: string;
     allProducts: string;
+    allBrands: string;
+    allCountries: string;
+    ourBrands: string;
     loadingProducts: string;
     noProducts: string;
     fallbackProduce: string;
@@ -106,6 +110,9 @@ export type Messages = {
     wishlist: string;
     zoom: string;
     atAGlance: string;
+    origin: string;
+    originUnknown: string;
+    brandUnknown: string;
     similarProducts: string;
     noSimilarProducts: string;
     freeDeliveryOver: string;
@@ -652,6 +659,8 @@ export type Messages = {
       noCategory: string;
       brandLabel: string;
       noBrand: string;
+      originCountry: string;
+      noOriginCountry: string;
       skuPlaceholder: string;
       variantOfLabel: string;
       noVariantParent: string;
@@ -748,6 +757,8 @@ export type Messages = {
       newBrand: string;
       editBrand: string;
       namePlaceholder: string;
+      nameEnPlaceholder: string;
+      nameArPlaceholder: string;
       slugPlaceholder: string;
       logoUrlPlaceholder: string;
       uploadLogo: string;
@@ -1332,6 +1343,16 @@ export type Messages = {
     saved: string;
     ctaBody: string;
   };
+  brandsPage: {
+    title: string;
+    subtitle: string;
+    search: string;
+    noResults: string;
+    empty: string;
+    productCount: string;
+    notFound: string;
+    noProducts: string;
+  };
   offers: {
     title: string;
     subtitle: string;
@@ -1479,6 +1500,7 @@ const fa: Messages = {
     signIn: "ورود",
     blog: "بلاگ",
     offers: "پیشنهادها",
+    brands: "برندها",
     contact: "تماس با ما",
     about: "درباره ما",
   },
@@ -1511,6 +1533,9 @@ const fa: Messages = {
     discountOff: "تخفیف",
     viewAll: "مشاهده همه",
     allProducts: "همه محصولات",
+    allBrands: "همه برندها",
+    allCountries: "همه کشورها",
+    ourBrands: "برندهای ما",
     loadingProducts: "در حال بارگذاری محصولات…",
     noProducts: "محصولی یافت نشد.",
     fallbackProduce: "میوه و سبزی",
@@ -1568,6 +1593,9 @@ const fa: Messages = {
     wishlist: "علاقه‌مندی",
     zoom: "بزرگ‌نمایی تصویر",
     atAGlance: "نگاهی سریع",
+    origin: "کشور سازنده",
+    originUnknown: "نامشخص",
+    brandUnknown: "بدون برند",
     similarProducts: "محصولات مشابه",
     noSimilarProducts: "محصول مشابهی یافت نشد.",
     freeDeliveryOver: "ارسال رایگان برای سفارش‌های بالای {amount}",
@@ -2175,9 +2203,11 @@ const fa: Messages = {
       noCategory: "بدون دسته",
       brandLabel: "برند",
       noBrand: "بدون برند",
+      originCountry: "کشور سازنده",
+      noOriginCountry: "کشور سازنده (انتخاب نشده)",
       skuPlaceholder: "کد کالا (SKU) — اختیاری",
       variantOfLabel: "سایز دیگری از",
-      noVariantParent: "محصول مستقل (بدون سایز دیگر)",
+      noVariantParent: "محصول مستقل (بدون سایز، کشور یا برند دیگر)",
       variantLabelPlaceholder: "برچسب سایز، مثلاً «۷۵۰ گرم»",
       featuresSection: "ویژگی‌های محصول",
       featureLabelPlaceholder: "نام ویژگی (مثلاً وزن)",
@@ -2270,7 +2300,9 @@ const fa: Messages = {
       subtitle: "تعریف برندهای محصولات فروشگاه",
       newBrand: "برند جدید",
       editBrand: "ویرایش برند",
-      namePlaceholder: "نام برند",
+      namePlaceholder: "نام برند (فارسی)",
+      nameEnPlaceholder: "نام برند به انگلیسی",
+      nameArPlaceholder: "نام برند به عربی",
       slugPlaceholder: "brand-slug",
       logoUrlPlaceholder: "URL لوگو (اختیاری)",
       uploadLogo: "بارگذاری لوگو",
@@ -2678,7 +2710,7 @@ const fa: Messages = {
   },
   adminUi: {
     thresholdInvalid: "آستانه باید یک عدد صحیح صفر یا بیشتر باشد",
-    variantParent: "محصول مادر",
+    variantParent: "گروه با (همین محصول در سایز، کشور یا برند دیگر)",
     unsavedChanges: "تغییرات ذخیره نشده است",
     assignRiderFirst: "ابتدا برای این سفارش پیک تعیین کنید",
     weekLabel: "هفته {week}، {year}",
@@ -2877,6 +2909,16 @@ const fa: Messages = {
     saved: "ذخیره شد",
     ctaBody: "برای خرید حضوری باز هستیم و در سراسر مسقط و سیب ارسال داریم.",
   },
+  brandsPage: {
+    title: "برندهای ما",
+    subtitle: "برندهایی که در فروشگاه داریم؛ روی هر برند بزنید تا محصولاتش را ببینید.",
+    search: "جستجوی برند",
+    noResults: "برندی با این نام پیدا نشد.",
+    empty: "هنوز برندی اضافه نشده است.",
+    productCount: "{count} محصول",
+    notFound: "این برند پیدا نشد.",
+    noProducts: "این برند هنوز محصولی ندارد.",
+  },
   offers: {
     title: "پیشنهادها و تخفیف‌ها",
     subtitle: "بهترین فرصت‌های خرید را از دست ندهید",
@@ -3024,6 +3066,7 @@ const ar: Messages = {
     signIn: "تسجيل الدخول",
     blog: "المدوّنة",
     offers: "العروض",
+    brands: "العلامات التجارية",
     contact: "اتصل بنا",
     about: "من نحن",
   },
@@ -3056,6 +3099,9 @@ const ar: Messages = {
     discountOff: "خصم",
     viewAll: "عرض الكل",
     allProducts: "جميع المنتجات",
+    allBrands: "كل العلامات",
+    allCountries: "كل الدول",
+    ourBrands: "علاماتنا التجارية",
     loadingProducts: "جاري تحميل المنتجات…",
     noProducts: "لم يتم العثور على منتجات.",
     fallbackProduce: "فواكه وخضروات",
@@ -3113,6 +3159,9 @@ const ar: Messages = {
     wishlist: "المفضلة",
     zoom: "تكبير الصورة",
     atAGlance: "نظرة سريعة",
+    origin: "بلد المنشأ",
+    originUnknown: "غير محدد",
+    brandUnknown: "بدون علامة",
     similarProducts: "منتجات مشابهة",
     noSimilarProducts: "لا توجد منتجات مشابهة.",
     freeDeliveryOver: "توصيل مجاني للطلبات فوق {amount}",
@@ -3720,9 +3769,11 @@ const ar: Messages = {
       noCategory: "بدون فئة",
       brandLabel: "العلامة التجارية",
       noBrand: "بدون علامة",
+      originCountry: "بلد المنشأ",
+      noOriginCountry: "بلد المنشأ (غير محدد)",
       skuPlaceholder: "رمز المنتج (SKU) — اختياري",
       variantOfLabel: "حجم آخر من",
-      noVariantParent: "منتج مستقل (بدون أحجام أخرى)",
+      noVariantParent: "منتج مستقل (بدون حجم أو بلد أو علامة أخرى)",
       variantLabelPlaceholder: "تسمية الحجم، مثل «750 غ»",
       featuresSection: "مواصفات المنتج",
       featureLabelPlaceholder: "اسم المواصفة (مثل الوزن)",
@@ -3815,7 +3866,9 @@ const ar: Messages = {
       subtitle: "تعريف علامات منتجات المتجر",
       newBrand: "علامة جديدة",
       editBrand: "تعديل العلامة",
-      namePlaceholder: "اسم العلامة",
+      namePlaceholder: "اسم العلامة (فارسي)",
+      nameEnPlaceholder: "اسم العلامة بالإنجليزية",
+      nameArPlaceholder: "اسم العلامة بالعربية",
       slugPlaceholder: "brand-slug",
       logoUrlPlaceholder: "رابط الشعار (اختياري)",
       uploadLogo: "رفع الشعار",
@@ -4223,7 +4276,7 @@ const ar: Messages = {
   },
   adminUi: {
     thresholdInvalid: "يجب أن يكون الحد عددًا صحيحًا يساوي صفرًا أو أكثر",
-    variantParent: "المنتج الرئيسي",
+    variantParent: "ضمن مجموعة (نفس المنتج بحجم أو بلد أو علامة أخرى)",
     unsavedChanges: "لم يتم حفظ التغييرات",
     assignRiderFirst: "عيّن سائقًا لهذا الطلب أولًا",
     weekLabel: "الأسبوع {week}، {year}",
@@ -4422,6 +4475,16 @@ const ar: Messages = {
     saved: "تم الحفظ",
     ctaBody: "نرحّب بزيارتك إلى المتجر، ونوصّل إلى كل أنحاء مسقط والسيب.",
   },
+  brandsPage: {
+    title: "علاماتنا التجارية",
+    subtitle: "العلامات التجارية المتوفرة لدينا؛ اختر علامة لعرض منتجاتها.",
+    search: "ابحث عن علامة تجارية",
+    noResults: "لا توجد علامة تجارية بهذا الاسم.",
+    empty: "لم تتم إضافة علامات تجارية بعد.",
+    productCount: "عدد المنتجات: {count}",
+    notFound: "لم يتم العثور على هذه العلامة التجارية.",
+    noProducts: "لا توجد منتجات لهذه العلامة بعد.",
+  },
   offers: {
     title: "العروض والخصومات",
     subtitle: "لا تفوّت أفضل فرص التسوق",
@@ -4569,6 +4632,7 @@ const en: Messages = {
     signIn: "Sign in",
     blog: "Blog",
     offers: "Offers",
+    brands: "Brands",
     contact: "Contact",
     about: "About",
   },
@@ -4601,6 +4665,9 @@ const en: Messages = {
     discountOff: "OFF",
     viewAll: "View all",
     allProducts: "All products",
+    allBrands: "All brands",
+    allCountries: "All countries",
+    ourBrands: "Our brands",
     loadingProducts: "Loading products…",
     noProducts: "No products found.",
     fallbackProduce: "Produce",
@@ -4658,6 +4725,9 @@ const en: Messages = {
     wishlist: "Wishlist",
     zoom: "Zoom image",
     atAGlance: "At a glance",
+    origin: "Country of origin",
+    originUnknown: "Not specified",
+    brandUnknown: "No brand",
     similarProducts: "Similar products",
     noSimilarProducts: "No similar products found.",
     freeDeliveryOver: "Free delivery over {amount}",
@@ -5265,9 +5335,11 @@ const en: Messages = {
       noCategory: "No category",
       brandLabel: "Brand",
       noBrand: "No brand",
+      originCountry: "Country of origin",
+      noOriginCountry: "Country of origin (not set)",
       skuPlaceholder: "SKU (optional)",
       variantOfLabel: "Size variant of",
-      noVariantParent: "Standalone product (no other sizes)",
+      noVariantParent: "Standalone product (no other size, country or brand)",
       variantLabelPlaceholder: "Size label, e.g. \"750 g\"",
       featuresSection: "Product specifications",
       featureLabelPlaceholder: "Spec name (e.g. Weight)",
@@ -5360,7 +5432,9 @@ const en: Messages = {
       subtitle: "Define store product brands",
       newBrand: "New brand",
       editBrand: "Edit brand",
-      namePlaceholder: "Brand name",
+      namePlaceholder: "Brand name (Persian)",
+      nameEnPlaceholder: "Brand name in English",
+      nameArPlaceholder: "Brand name in Arabic",
       slugPlaceholder: "brand-slug",
       logoUrlPlaceholder: "Logo URL (optional)",
       uploadLogo: "Upload logo",
@@ -5768,7 +5842,7 @@ const en: Messages = {
   },
   adminUi: {
     thresholdInvalid: "Threshold must be a whole number, 0 or more",
-    variantParent: "Parent product",
+    variantParent: "Group with (same product in another size, country or brand)",
     unsavedChanges: "Unsaved changes",
     assignRiderFirst: "Assign a rider to this order first",
     weekLabel: "Week {week}, {year}",
@@ -5966,6 +6040,16 @@ const en: Messages = {
     save: "Save",
     saved: "Saved",
     ctaBody: "We're open for walk-ins and we deliver across Muscat and Seeb.",
+  },
+  brandsPage: {
+    title: "Our brands",
+    subtitle: "The brands we carry. Pick one to see its products.",
+    search: "Search brands",
+    noResults: "No brand matches that name.",
+    empty: "No brands have been added yet.",
+    productCount: "Products: {count}",
+    notFound: "This brand could not be found.",
+    noProducts: "This brand has no products yet.",
   },
   offers: {
     title: "Offers & Deals",

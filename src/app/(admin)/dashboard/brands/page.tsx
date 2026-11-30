@@ -31,6 +31,8 @@ import type { Brand } from "@/app/_types/database.types";
 
 type FormValues = {
   name: string;
+  name_en?: string;
+  name_ar?: string;
   slug: string;
   sort_order: number;
   logo_url?: string;
@@ -38,6 +40,8 @@ type FormValues = {
 
 const DEFAULT_FORM_VALUES: FormValues = {
   name: "",
+  name_en: "",
+  name_ar: "",
   slug: "",
   sort_order: 0,
   logo_url: "",
@@ -55,6 +59,8 @@ export default function AdminBrandsPage() {
 
   const schema = z.object({
     name: z.string().min(1, t("admin.brands.validationName")),
+    name_en: z.string().optional(),
+    name_ar: z.string().optional(),
     slug: z.string().min(1, t("admin.brands.validationSlug")),
     sort_order: z.number().int().min(0),
     logo_url: z.string().optional(),
@@ -97,6 +103,8 @@ export default function AdminBrandsPage() {
     setEditing(brand);
     form.reset({
       name: brand.name,
+      name_en: brand.name_en ?? "",
+      name_ar: brand.name_ar ?? "",
       slug: brand.slug,
       sort_order: brand.sort_order,
       logo_url: brand.logo_url ?? "",
@@ -243,7 +251,23 @@ export default function AdminBrandsPage() {
             <input
               {...form.register("name")}
               placeholder={t("admin.brands.namePlaceholder")}
+              aria-label={t("admin.brands.namePlaceholder")}
               className={inputClass}
+              dir="rtl"
+            />
+            <input
+              {...form.register("name_en")}
+              placeholder={t("admin.brands.nameEnPlaceholder")}
+              aria-label={t("admin.brands.nameEnPlaceholder")}
+              className={inputClass}
+              dir="ltr"
+            />
+            <input
+              {...form.register("name_ar")}
+              placeholder={t("admin.brands.nameArPlaceholder")}
+              aria-label={t("admin.brands.nameArPlaceholder")}
+              className={inputClass}
+              dir="rtl"
             />
             <input
               {...form.register("slug")}

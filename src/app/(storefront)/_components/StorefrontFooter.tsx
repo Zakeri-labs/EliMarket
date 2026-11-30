@@ -42,6 +42,7 @@ export function StorefrontFooter({
     { href: "/", label: t("nav.home") },
     { href: "/categories", label: t("nav.categories") },
     ...(hasOffers ? [{ href: "/offers", label: t("nav.offers") }] : []),
+    { href: "/brands", label: t("nav.brands") },
     { href: "/blog", label: t("nav.blog") },
   ];
   const helpLinks: FooterLink[] = [

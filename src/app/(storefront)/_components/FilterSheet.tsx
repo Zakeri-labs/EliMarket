@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { cn } from "@/app/utils/cn";
 import { useTranslations } from "@/i18n/use-translations";
@@ -19,6 +20,8 @@ type Props = {
   refine: ShopRefine;
   onRefineChange: (next: ShopRefine) => void;
   refineCounts: { inStock: number; onCampaign: number; organic: number };
+  /** Brand / country filters, shown above the toggles. */
+  extra?: ReactNode;
   resultCount: number;
   onReset: () => void;
 };
@@ -82,6 +85,7 @@ export function FilterSheet({
   refine,
   onRefineChange,
   refineCounts,
+  extra,
   resultCount,
   onReset,
 }: Props) {
@@ -175,6 +179,7 @@ export function FilterSheet({
             </div>
 
             <div className="mb-4">
+              {extra ? <div className="pb-2">{extra}</div> : null}
               <ToggleRow
                 label={t("home.inStockOnly")}
                 count={refineCounts.inStock}

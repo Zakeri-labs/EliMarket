@@ -1,5 +1,6 @@
 "use server";
 
+import { isCountryCode } from "@/lib/countries";
 import { DEFAULT_CURRENCY } from "@/config/brand";
 import { createClient } from "@/core/supabase/server";
 import { requireAdmin } from "@/core/supabase/auth-helpers";
@@ -43,6 +44,28 @@ function sortProductFeatures(product: Product): Product {
     ...product,
     features: [...product.features].sort((a, b) => a.sort_order - b.sort_order),
   };
+}
+
+/**
+ * Variant groups are one level deep: picking a product that is itself a variant joins that
+ * product's group (its parent) instead of nesting. A product cannot group with itself.
+ */
+async function groupAnchor(
+  supabase: SupabaseClient,
+  parentId: string | null | undefined,
+  selfId?: string,
+): Promise<string | null> {
+  if (!parentId || parentId === selfId) return null;
+  const { data } = await supabase.from("products").select("id, parent_product_id").eq("id", parentId).maybeSingle();
+  if (!data) return null;
+  const anchor = (data.parent_product_id as string | null) ?? (data.id as string);
+  return anchor === selfId ? null : anchor;
+}
+
+/** Accepts a known ISO alpha-2 code ("in" → "IN"); anything else is stored as no country. */
+function normaliseCountry(value: string | null | undefined): string | null {
+  const code = value?.trim().toUpperCase();
+  return code && isCountryCode(code) ? code : null;
 }
 
 export async function syncProductFeatures(
@@ -203,12 +226,17 @@ export async function getProductVariantsAction(productId: string) {
     const anchorId = current.parent_product_id ?? current.id;
     const { data, error } = await supabase
       .from("products")
-      .select("id, slug, variant_label, price, compare_at_price, stock, currency")
+      .select("id, slug, variant_label, price, compare_at_price, stock, currency, origin_country, brand_id, image_url, brand:brands(id, name, name_en, name_ar, logo_url)")
       .or(`id.eq.${anchorId},parent_product_id.eq.${anchorId}`)
       .eq("is_active", true)
       .order("price", { ascending: true });
     if (error) throw error;
-    return { success: true as const, data: (data ?? []) as ProductVariantOption[] };
+    // A many-to-one join comes back as an object at runtime but is typed as an array; accept both.
+    const variants: ProductVariantOption[] = (data ?? []).map((row) => ({
+      ...row,
+      brand: (Array.isArray(row.brand) ? row.brand[0] : row.brand) ?? null,
+    }));
+    return { success: true as const, data: variants };
   } catch (err) {
     return {
       success: false as const,
@@ -255,6 +283,7 @@ export async function createProductAction(input: {
   low_stock_threshold?: number;
   category_id?: string | null;
   brand_id?: string | null;
+  origin_country?: string | null;
   image_url?: string | null;
   blur_hash?: string | null;
   is_active?: boolean;
@@ -293,11 +322,12 @@ export async function createProductAction(input: {
         low_stock_threshold: Math.max(0, Math.floor(input.low_stock_threshold ?? 5)),
         category_id: input.category_id ?? null,
         brand_id: input.brand_id ?? null,
+        origin_country: normaliseCountry(input.origin_country),
         image_url: cover.image_url ?? input.image_url ?? null,
         blur_hash: cover.blur_hash ?? input.blur_hash ?? null,
         is_active: input.is_active ?? true,
         sku: input.sku?.trim() || null,
-        parent_product_id: input.parent_product_id ?? null,
+        parent_product_id: await groupAnchor(supabase, input.parent_product_id),
         variant_label: input.variant_label?.trim() || null,
       })
       .select(PRODUCT_SELECT)
@@ -346,6 +376,7 @@ export async function updateProductAction(
     low_stock_threshold: number;
     category_id: string | null;
     brand_id: string | null;
+    origin_country: string | null;
     image_url: string | null;
     blur_hash: string | null;
     is_active: boolean;
@@ -360,6 +391,8 @@ export async function updateProductAction(
     const { supabase } = await requireAdmin();
     const { features, images, ...rest } = input;
     const patch = { ...rest };
+    if (patch.origin_country !== undefined) patch.origin_country = normaliseCountry(patch.origin_country);
+    if (patch.parent_product_id !== undefined) patch.parent_product_id = await groupAnchor(supabase, patch.parent_product_id, id);
 
     if (
       patch.description_fa !== undefined ||

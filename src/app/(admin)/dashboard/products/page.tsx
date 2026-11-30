@@ -1,5 +1,6 @@
 "use client";
 
+import { CountrySelect } from "@/components/ui/CountrySelect";
 import { formatCount } from "@/i18n/config";
 import { resolveCategoryName } from "@/lib/i18n/category-name";
 import { resolveLocalizedName } from "@/lib/i18n/product-name";
@@ -108,6 +109,7 @@ type FormValues = {
   low_stock_threshold: number;
   category_id?: string;
   brand_id?: string;
+  origin_country?: string;
   image_url?: string;
   blur_hash?: string;
   is_active: boolean;
@@ -131,6 +133,7 @@ const DEFAULT_FORM_VALUES: FormValues = {
   low_stock_threshold: 5,
   category_id: "",
   brand_id: "",
+  origin_country: "",
   image_url: "",
   blur_hash: "",
   is_active: true,
@@ -237,6 +240,7 @@ export default function AdminProductsPage() {
         low_stock_threshold: z.number().int().min(0),
         category_id: z.string().optional(),
         brand_id: z.string().optional(),
+        origin_country: z.string().optional(),
         image_url: z.string().optional(),
         blur_hash: z.string().optional(),
         is_active: z.boolean(),
@@ -329,6 +333,7 @@ export default function AdminProductsPage() {
       low_stock_threshold: product.low_stock_threshold ?? 5,
       category_id: product.category_id ?? "",
       brand_id: product.brand_id ?? "",
+      origin_country: product.origin_country ?? "",
       image_url: product.image_url ?? "",
       blur_hash: product.blur_hash ?? "",
       is_active: product.is_active,
@@ -362,6 +367,7 @@ export default function AdminProductsPage() {
       price: values.price as number,
       category_id: values.category_id || null,
       brand_id: values.brand_id || null,
+      origin_country: values.origin_country || null,
       sku: values.sku?.trim() || null,
       parent_product_id: values.parent_product_id || null,
       variant_label: values.variant_label?.trim() || null,
@@ -914,6 +920,13 @@ export default function AdminProductsPage() {
               </option>
             ))}
           </Select>
+
+          <CountrySelect
+            aria-label={t("admin.products.originCountry")}
+            emptyLabel={t("admin.products.noOriginCountry")}
+            value={String(form.watch("origin_country") ?? "")}
+            onChange={(code) => form.setValue("origin_country", code as never, { shouldDirty: true })}
+          />
 
           <input
             {...form.register("sku")}

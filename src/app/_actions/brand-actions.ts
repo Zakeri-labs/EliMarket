@@ -7,6 +7,7 @@ import { actionErrorMessage } from "@/i18n/action-error";
 import type { Brand } from "@/app/_types/database.types";
 
 function revalidateBrandPaths() {
+  revalidatePath("/brands", "layout");
   revalidatePath("/");
   revalidatePath("/dashboard/brands");
   revalidatePath("/dashboard/products");
@@ -14,6 +15,8 @@ function revalidateBrandPaths() {
 
 export async function createBrandAction(input: {
   name: string;
+  name_en?: string | null;
+  name_ar?: string | null;
   slug: string;
   logo_url?: string | null;
   sort_order?: number;
@@ -24,6 +27,8 @@ export async function createBrandAction(input: {
       .from("brands")
       .insert({
         name: input.name.trim(),
+        name_en: input.name_en?.trim() || null,
+        name_ar: input.name_ar?.trim() || null,
         slug: input.slug.trim(),
         logo_url: input.logo_url?.trim() || null,
         sort_order: input.sort_order ?? 0,
@@ -46,6 +51,8 @@ export async function updateBrandAction(
   id: string,
   input: Partial<{
     name: string;
+    name_en: string | null;
+    name_ar: string | null;
     slug: string;
     logo_url: string | null;
     sort_order: number;
@@ -55,6 +62,8 @@ export async function updateBrandAction(
     const { supabase } = await requireAdmin();
     const payload: Record<string, string | number | null> = {};
     if (input.name !== undefined) payload.name = input.name.trim();
+    if (input.name_en !== undefined) payload.name_en = input.name_en?.trim() || null;
+    if (input.name_ar !== undefined) payload.name_ar = input.name_ar?.trim() || null;
     if (input.slug !== undefined) payload.slug = input.slug.trim();
     if (input.logo_url !== undefined) payload.logo_url = input.logo_url?.trim() || null;
     if (input.sort_order !== undefined) payload.sort_order = input.sort_order;

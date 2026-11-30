@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import { cn } from "@/app/utils/cn";
 import { AppIcon } from "@/components/icons/AppIcon";
@@ -20,6 +21,8 @@ type Props = {
   /** Badge count shown on the filters button (e.g. active refine toggles). */
   filterCount?: number;
   isSkeleton?: boolean;
+  /** Extra controls (brand / country filters) shown before the sort dropdown on wider screens. */
+  extra?: ReactNode;
 };
 
 function pillLabelKey(id: HomePill) {
@@ -49,6 +52,7 @@ export function HomeFilterBar({
   onOpenFilters,
   filterCount = 0,
   isSkeleton = false,
+  extra,
 }: Props) {
   const { t } = useTranslations();
 
@@ -104,6 +108,7 @@ export function HomeFilterBar({
           );
         })}
       </div>
+      {extra ? <div className="hidden shrink-0 sm:block">{extra}</div> : null}
       <label className="hidden h-8 shrink-0 items-center gap-2 text-xs text-muted sm:flex">
         <span className="whitespace-nowrap">{t("search.sortLabel")}</span>
         <Select

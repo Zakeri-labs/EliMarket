@@ -30,10 +30,12 @@ function optionText(label: ReactNode): string {
   return typeof label === "string" || typeof label === "number" ? String(label) : "";
 }
 
-type OptionItem = { value: string; label: ReactNode; disabled: boolean };
+type OptionItem = { value: string; label: ReactNode; disabled: boolean; search: string };
 
 type OptionProps = {
   value?: string | number;
+  /** Text the search box matches, for options whose label is not plain text (e.g. flag + name). */
+  "data-search"?: string;
   disabled?: boolean;
   children?: ReactNode;
 };
@@ -53,6 +55,7 @@ function collectOptions(children: ReactNode, out: OptionItem[] = []): OptionItem
         value: String(props.value ?? (typeof label === "string" ? label : "")),
         label,
         disabled: Boolean(props.disabled),
+        search: (props["data-search"] ?? optionText(label)).toLowerCase(),
       });
     }
   });
@@ -114,7 +117,10 @@ export function Select({
   const options = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return allOptions;
-    return allOptions.filter((o) => optionText(o.label).toLowerCase().includes(q));
+    // Matches where a word starts with the query come first ("om" → Oman before Colombia).
+    const wordStart = (o: OptionItem) => o.search.split(/\s+/).some((w) => w.startsWith(q));
+    const hits = allOptions.filter((o) => o.search.includes(q));
+    return [...hits.filter(wordStart), ...hits.filter((o) => !wordStart(o))];
   }, [allOptions, query]);
   const selectedIndex = options.findIndex((o) => o.value === current);
   const selected = allOptions.find((o) => o.value === current);

@@ -31,6 +31,9 @@ export function UtilityBar() {
               {t("nav.offers")}
             </Link>
           ) : null}
+          <Link href="/brands" className="hover:text-text-primary" suppressHydrationWarning>
+            {t("nav.brands")}
+          </Link>
           <Link href="/blog" className="hover:text-text-primary" suppressHydrationWarning>
             {t("nav.blog")}
           </Link>

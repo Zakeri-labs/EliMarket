@@ -1,5 +1,7 @@
 "use client";
 
+import { resolveBrandName } from "@/lib/i18n/brand-name";
+import { ProductVariantSelectors } from "@/app/(storefront)/_components/ProductVariantSelectors";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -42,7 +44,6 @@ import { getProductReviewsAction } from "@/app/_actions/review-actions";
 import { getProductQuestionsAction } from "@/app/_actions/question-actions";
 import { ProductGallery } from "@/app/(storefront)/_components/ProductGallery";
 import { SimilarProductsSection } from "@/app/(storefront)/_components/SimilarProductsSection";
-import { SizeVariantChips } from "@/app/(storefront)/_components/SizeVariantChips";
 import { ProductReviewsSection } from "@/app/(storefront)/_components/ProductReviewsSection";
 import { ProductQuestionsSection } from "@/app/(storefront)/_components/ProductQuestionsSection";
 
@@ -66,7 +67,7 @@ function resolveProductSubtitle(product: Product, locale: Locale): string | null
   );
   const sizeValue = sizeFeature ? resolveFeatureText(sizeFeature, locale).value.trim() : "";
   if (sizeValue) return sizeValue;
-  if (product.brand?.name) return product.brand.name;
+  if (product.brand?.name) return resolveBrandName(product.brand, locale);
   if (product.category) return resolveCategoryName(product.category, locale);
   return null;
 }
@@ -449,7 +450,7 @@ export function ProductDetailClient({ product, isSkeleton = false }: Props) {
               </div>
             </div>
 
-            <SizeVariantChips productId={product.id} currentProductId={product.id} />
+            {!isSkeleton ? <ProductVariantSelectors product={product} /> : null}
 
             <div>
               <div className="flex items-start justify-between gap-4">
@@ -729,7 +730,7 @@ export function ProductDetailClient({ product, isSkeleton = false }: Props) {
               </div>
             </div>
 
-            <SizeVariantChips productId={product.id} currentProductId={product.id} />
+            {!isSkeleton ? <ProductVariantSelectors product={product} /> : null}
 
             {glanceFeatures.length > 0 && (
               <div>

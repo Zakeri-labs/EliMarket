@@ -35,6 +35,10 @@ export function applyHomeFilters(
     /** Also match product.category.slug (mock IDs often diverge from category list IDs). */
     categorySlugs?: string[] | null;
     pill?: HomePill | null;
+    brandId?: string | null;
+    /** ISO code; matches products whose origin resolves to it. */
+    country?: string | null;
+    originOf?: (product: Product) => string | null;
   },
 ) {
   return products.filter((product) => {
@@ -47,6 +51,8 @@ export function applyHomeFilters(
       const slugMatch = Boolean(slug && slugs?.includes(slug));
       if (!idMatch && !slugMatch) return false;
     }
+    if (options.brandId && (product.brand_id ?? product.brand?.id) !== options.brandId) return false;
+    if (options.country && options.originOf?.(product) !== options.country) return false;
     if (options.inStock && product.stock <= 0) return false;
     if (options.onCampaign && !product.campaign) return false;
     if (options.organic && !isOrganicProduct(product)) return false;
