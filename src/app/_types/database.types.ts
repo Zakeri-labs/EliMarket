@@ -282,6 +282,17 @@ export type StoreSettings = {
   receipt_footer_fa: string | null;
   receipt_footer_ar: string | null;
   receipt_footer_en: string | null;
+  /** About page gallery: photos of the store and office, in display order. */
+  about_photos: AboutPhoto[];
+  /** About page promo video (public storage URL). */
+  about_video_url: string | null;
+};
+
+export type AboutPhoto = {
+  url: string;
+  caption_fa: string;
+  caption_ar: string;
+  caption_en: string;
 };
 
 export type HeroBanner = {

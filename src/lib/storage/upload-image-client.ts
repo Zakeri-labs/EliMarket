@@ -7,7 +7,8 @@ export type ImageStorageFolder =
   | "products"
   | "categories"
   | "brands"
-  | "blog";
+  | "blog"
+  | "about";
 
 /** Upload large files directly to Supabase Storage (bypasses Server Action body limit). */
 export async function uploadImageFileToStorage(

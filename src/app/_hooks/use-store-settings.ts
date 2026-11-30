@@ -29,6 +29,8 @@ const FALLBACK_SETTINGS: StoreSettings = {
   receipt_footer_fa: null,
   receipt_footer_ar: null,
   receipt_footer_en: null,
+  about_photos: [],
+  about_video_url: null,
 };
 
 export function useStoreSettings() {

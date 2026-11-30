@@ -49,6 +49,8 @@ function buildCsp() {
       "https://*.tile.openstreetmap.org",
       ...(supabaseHttps ? [supabaseHttps] : []),
     ],
+    // About page promo video is served from Supabase Storage.
+    "media-src": ["'self'", "blob:", ...(supabaseHttps ? [supabaseHttps] : [])],
     "font-src": ["'self'", "data:"],
     "connect-src": [
       "'self'",

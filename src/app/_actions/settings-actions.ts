@@ -6,7 +6,7 @@ import { getCachedStoreSettingsRow, STORE_SETTINGS_ID, STOREFRONT_LAYOUT_TAG } f
 import { requireAdmin } from "@/core/supabase/auth-helpers";
 import { actionErrorMessage } from "@/i18n/action-error";
 import { serverT } from "@/i18n/server";
-import type { ImagePlaceholderMode, StoreSettings } from "@/app/_types/database.types";
+import type { AboutPhoto, ImagePlaceholderMode, StoreSettings } from "@/app/_types/database.types";
 import { generateBlurHashFromFile } from "@/lib/images/generate-blur-hash";
 import { roundMoney } from "@/config/brand";
 import { withDeadlockRetry } from "@/lib/supabase/retry-deadlock";
@@ -38,6 +38,8 @@ const DEFAULT_SETTINGS: StoreSettings = {
   receipt_footer_fa: null,
   receipt_footer_ar: null,
   receipt_footer_en: null,
+  about_photos: [],
+  about_video_url: null,
 };
 
 async function updateStoreSettingsRow(
@@ -169,6 +171,71 @@ export async function setImagePlaceholderAction(mode: ImagePlaceholderMode) {
     const data = await updateStoreSettingsRow(supabase, { image_placeholder: safe });
 
     revalidatePath("/", "layout");
+    return { success: true as const, data };
+  } catch (err) {
+    return {
+      success: false as const,
+      error: await actionErrorMessage("errors.settingsUpdateFailed", err),
+    };
+  }
+}
+
+export type AboutMediaInput = { photos: AboutPhoto[]; video_url: string | null };
+
+const ABOUT_MAX_PHOTOS = 12;
+
+const ABOUT_PREFIX = "/storage/v1/object/public/product-images/";
+
+/** Storage path (about/…) of a file this store uploaded into its own bucket's about/ folder, else null. */
+function ownAboutPath(url: unknown): string | null {
+  const base = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/+$/, "");
+  if (typeof url !== "string" || !base || url.length > 600) return null;
+  try {
+    const u = new URL(url);
+    if (u.origin !== new URL(base).origin || u.search || u.hash) return null;
+    if (!u.pathname.startsWith(ABOUT_PREFIX + "about/")) return null;
+    const path = decodeURIComponent(u.pathname.slice(ABOUT_PREFIX.length));
+    return /^about\/[\w.-]+$/.test(path) && !path.includes("..") ? path : null;
+  } catch {
+    return null;
+  }
+}
+
+const caption = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, 140) : "");
+
+export async function updateAboutMediaAction(input: AboutMediaInput) {
+  try {
+    const { supabase } = await requireAdmin();
+    const given = Array.isArray(input.photos) ? input.photos : [];
+    if (given.length > ABOUT_MAX_PHOTOS) throw new Error(await serverT("admin.aboutPage.tooManyPhotos"));
+    if (given.some((p) => !ownAboutPath(p?.url)) || (input.video_url && !ownAboutPath(input.video_url))) {
+      throw new Error(await serverT("admin.aboutPage.invalidFiles"));
+    }
+    const unique = given.filter((p, i) => given.findIndex((q) => q.url === p.url) === i);
+    const photos = unique.map((p) => ({
+      url: p.url,
+      caption_fa: caption(p.caption_fa),
+      caption_ar: caption(p.caption_ar),
+      caption_en: caption(p.caption_en),
+    }));
+    const video = input.video_url || null;
+
+    const before = await readSettingsRowFresh().catch(() => null);
+    const data = await updateStoreSettingsRow(supabase, { about_photos: photos, about_video_url: video });
+
+    // Delete files that were removed or replaced, so storage does not fill up with old videos.
+    const kept = new Set([...photos.map((p) => p.url), video]);
+    const oldUrls = [
+      ...((before?.about_photos as AboutPhoto[] | undefined) ?? []).map((p) => p?.url),
+      before?.about_video_url as string | null | undefined,
+    ];
+    const dropped = oldUrls.filter((u) => u && !kept.has(u)).map(ownAboutPath).filter((x): x is string => !!x);
+    if (dropped.length) {
+      const { error: removeError } = await supabase.storage.from("product-images").remove(dropped);
+      if (removeError) console.error("about media: could not delete old files", dropped, removeError.message);
+    }
+
+    revalidatePath("/about");
     return { success: true as const, data };
   } catch (err) {
     return {

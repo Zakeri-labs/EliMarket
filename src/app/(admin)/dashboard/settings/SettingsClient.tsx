@@ -7,6 +7,7 @@ import { ProductDetailExtrasToggle } from "@/app/(admin)/_components/ProductDeta
 import { ImagePlaceholderSetting } from "@/app/(admin)/_components/ImagePlaceholderSetting";
 import { CashSurchargeSetting } from "@/app/(admin)/_components/CashSurchargeSetting";
 import { ReceiptSettings } from "@/app/(admin)/_components/ReceiptSettings";
+import { AboutPageMediaSetting } from "@/app/(admin)/_components/AboutPageMediaSetting";
 import { useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -157,6 +158,9 @@ export function SettingsClient() {
         <div className="border-t border-border pt-4">
           <ReceiptSettings />
         </div>
+      </section>
+      <section id="about-page" className="admin-card mb-6 scroll-mt-24 p-5">
+        <AboutPageMediaSetting />
       </section>
       <h2 className="mb-1 text-base font-semibold text-foreground">{a("title")}</h2>
       <p className="mb-4 text-sm text-muted">{a("subtitle")}</p>

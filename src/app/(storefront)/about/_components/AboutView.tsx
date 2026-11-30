@@ -9,6 +9,7 @@ import { AppIcon } from "@/components/icons/AppIcon";
 import { Button } from "@/components/ui/Button";
 import { STORE_LOCATION, storeAddressLine, storeGeoUrl } from "@/config/store-location";
 import { useTranslations } from "@/i18n/use-translations";
+import { AboutMedia } from "@/app/(storefront)/about/_components/AboutMedia";
 import "leaflet/dist/leaflet.css";
 
 const StoreLocationMap = dynamic(
@@ -75,6 +76,8 @@ export function AboutView() {
           </div>
         ))}
       </section>
+
+      <AboutMedia />
 
       <section className="pt-10">
         <h2 className="text-base font-medium text-text-primary">{m.about.visitTitle}</h2>

@@ -1080,6 +1080,38 @@ export type Messages = {
       confirmOffDesc: string;
       confirmOffAction: string;
     };
+    aboutPage: {
+      title: string;
+      desc: string;
+      photos: string;
+      photosHint: string;
+      addPhotos: string;
+      noPhotos: string;
+      video: string;
+      videoHint: string;
+      uploadVideo: string;
+      replaceVideo: string;
+      removeVideo: string;
+      noVideo: string;
+      removePhoto: string;
+      moveUp: string;
+      moveDown: string;
+      captionFa: string;
+      captionAr: string;
+      captionEn: string;
+      save: string;
+      saved: string;
+      uploading: string;
+      videoTooLarge: string;
+      imageTooLarge: string;
+      tooManyPhotos: string;
+      viewPage: string;
+      unsaved: string;
+      videoWrongType: string;
+      videoUploadFailed: string;
+      invalidFiles: string;
+      leaveConfirm: string;
+    };
     imagePlaceholder: {
       title: string;
       desc: string;
@@ -1452,6 +1484,13 @@ export type Messages = {
     visitBody: string;
     shopCta: string;
     contactCta: string;
+    galleryTitle: string;
+    galleryBody: string;
+    videoTitle: string;
+    videoBody: string;
+    photoAlt: string;
+    prevPhoto: string;
+    nextPhoto: string;
   };
   footer: {
     tagline: string;
@@ -2647,6 +2686,38 @@ const fa: Messages = {
       confirmOffDesc: "با این کار قیمت محصولات برای همه‌ی مشتریان مخفی و سبد خرید غیرفعال می‌شود.",
       confirmOffAction: "بله، مخفی کن",
     },
+    aboutPage: {
+      title: "صفحه درباره ما: عکس و ویدئو",
+      desc: "عکس‌ها و ویدئویی که اینجا می‌گذارید در صفحه «درباره ما» سایت نمایش داده می‌شوند. اگر خالی باشند، آن بخش در سایت نمایش داده نمی‌شود.",
+      photos: "عکس‌های فروشگاه و دفتر",
+      photosHint: "حداکثر ۱۲ عکس، هر کدام تا ۱۰ مگابایت. توضیح کوتاه زیر هر عکس اختیاری است.",
+      addPhotos: "افزودن عکس",
+      noPhotos: "هنوز عکسی اضافه نشده است.",
+      video: "ویدئوی تبلیغاتی",
+      videoHint: "فایل MP4 یا WebM، حداکثر ۵۰ مگابایت. بهتر است افقی و کوتاه (زیر یک دقیقه) باشد.",
+      uploadVideo: "آپلود ویدئو",
+      replaceVideo: "عوض کردن ویدئو",
+      removeVideo: "حذف ویدئو",
+      noVideo: "هنوز ویدئویی آپلود نشده است.",
+      removePhoto: "حذف عکس",
+      moveUp: "انتقال به قبل",
+      moveDown: "انتقال به بعد",
+      captionFa: "توضیح (فارسی)",
+      captionAr: "توضیح (عربی)",
+      captionEn: "توضیح (انگلیسی)",
+      save: "ذخیره",
+      saved: "عکس‌ها و ویدئوی صفحه درباره ما ذخیره شد",
+      uploading: "در حال آپلود…",
+      videoTooLarge: "حجم ویدئو بیشتر از ۵۰ مگابایت است",
+      imageTooLarge: "حجم عکس بیشتر از ۱۰ مگابایت است",
+      tooManyPhotos: "حداکثر ۱۲ عکس می‌توانید بگذارید",
+      viewPage: "دیدن صفحه در سایت",
+      unsaved: "تغییرات ذخیره نشده",
+      videoWrongType: "فقط فایل MP4 یا WebM قابل قبول است",
+      videoUploadFailed: "آپلود ویدئو انجام نشد. دوباره تلاش کنید",
+      invalidFiles: "بعضی فایل‌ها معتبر نیستند. دوباره آپلودشان کنید",
+      leaveConfirm: "عکس‌ها و ویدئو هنوز ذخیره نشده‌اند. بدون ذخیره خارج می‌شوید؟",
+    },
     imagePlaceholder: {
       title: "هنگام بارگذاری تصاویر",
       desc: "تا وقتی عکس محصولات و بنرها کامل باز نشده، به جای آن این نمایش داده می‌شود.",
@@ -3018,6 +3089,13 @@ const fa: Messages = {
     visitBody: "پین دقیق روی نقشه همان آدرسی است که با مشتریان به اشتراک می‌گذاریم.",
     shopCta: "شروع خرید",
     contactCta: "تماس با ما",
+    galleryTitle: "داخل فروشگاه ما",
+    galleryBody: "نگاهی به فروشگاه و دفتر هیلز الی مارت.",
+    videoTitle: "ویدئوی فروشگاه",
+    videoBody: "چند ثانیه با ما در فروشگاه قدم بزنید.",
+    photoAlt: "عکس فروشگاه",
+    prevPhoto: "عکس قبلی",
+    nextPhoto: "عکس بعدی",
   },
   footer: {
     tagline: "سوپرمارکت محله‌ی شما در سیب؛ محصولات تازه و ارسال سریع در مسقط و سیب.",
@@ -4213,6 +4291,38 @@ const ar: Messages = {
       confirmOffDesc: "سيؤدي هذا إلى إخفاء أسعار المنتجات لجميع العملاء وتعطيل سلة التسوق.",
       confirmOffAction: "نعم، أخفِ الأسعار",
     },
+    aboutPage: {
+      title: "صفحة من نحن: الصور والفيديو",
+      desc: "تظهر الصور والفيديو هنا في صفحة «من نحن» على الموقع. إذا كانت فارغة لا يظهر ذلك القسم.",
+      photos: "صور المتجر والمكتب",
+      photosHint: "حتى ١٢ صورة، كل منها حتى ١٠ ميغابايت. الوصف القصير تحت كل صورة اختياري.",
+      addPhotos: "إضافة صور",
+      noPhotos: "لم تتم إضافة صور بعد.",
+      video: "الفيديو الترويجي",
+      videoHint: "ملف MP4 أو WebM، حتى ٥٠ ميغابايت. يفضّل أن يكون أفقيًا وقصيرًا (أقل من دقيقة).",
+      uploadVideo: "رفع فيديو",
+      replaceVideo: "تغيير الفيديو",
+      removeVideo: "حذف الفيديو",
+      noVideo: "لم يتم رفع فيديو بعد.",
+      removePhoto: "حذف الصورة",
+      moveUp: "نقل للأمام",
+      moveDown: "نقل للخلف",
+      captionFa: "الوصف (فارسي)",
+      captionAr: "الوصف (عربي)",
+      captionEn: "الوصف (إنجليزي)",
+      save: "حفظ",
+      saved: "تم حفظ صور وفيديو صفحة من نحن",
+      uploading: "جارٍ الرفع…",
+      videoTooLarge: "حجم الفيديو أكبر من ٥٠ ميغابايت",
+      imageTooLarge: "حجم الصورة أكبر من ١٠ ميغابايت",
+      tooManyPhotos: "يمكنك إضافة ١٢ صورة كحد أقصى",
+      viewPage: "عرض الصفحة على الموقع",
+      unsaved: "تغييرات غير محفوظة",
+      videoWrongType: "يُقبل ملف MP4 أو WebM فقط",
+      videoUploadFailed: "تعذّر رفع الفيديو. حاول مرة أخرى",
+      invalidFiles: "بعض الملفات غير صالحة. أعد رفعها",
+      leaveConfirm: "الصور والفيديو لم تُحفظ بعد. هل تريد المغادرة دون حفظ؟",
+    },
     imagePlaceholder: {
       title: "أثناء تحميل الصور",
       desc: "ما يظهر مكان صور المنتجات والبانرات حتى يكتمل تحميلها.",
@@ -4584,6 +4694,13 @@ const ar: Messages = {
     visitBody: "الدبوس على الخريطة هو نفس الموقع الذي نشاركه مع زبائننا.",
     shopCta: "ابدأ التسوق",
     contactCta: "اتصل بنا",
+    galleryTitle: "داخل متجرنا",
+    galleryBody: "نظرة على متجر ومكتب هيلز إيلي مارت.",
+    videoTitle: "فيديو المتجر",
+    videoBody: "تجوّل معنا في المتجر لبضع ثوانٍ.",
+    photoAlt: "صورة المتجر",
+    prevPhoto: "الصورة السابقة",
+    nextPhoto: "الصورة التالية",
   },
   footer: {
     tagline: "سوبرماركت حيّك في السيب؛ منتجات طازجة وتوصيل سريع في مسقط والسيب.",
@@ -5779,6 +5896,38 @@ const en: Messages = {
       confirmOffDesc: "This hides product prices for every customer and disables the cart.",
       confirmOffAction: "Yes, hide prices",
     },
+    aboutPage: {
+      title: "About page: photos and video",
+      desc: "Photos and the video added here appear on the site's About page. Sections left empty are hidden on the site.",
+      photos: "Store and office photos",
+      photosHint: "Up to 12 photos, 10 MB each. A short caption under each photo is optional.",
+      addPhotos: "Add photos",
+      noPhotos: "No photos yet.",
+      video: "Promo video",
+      videoHint: "MP4 or WebM, up to 50 MB. Landscape and under a minute works best.",
+      uploadVideo: "Upload video",
+      replaceVideo: "Replace video",
+      removeVideo: "Remove video",
+      noVideo: "No video uploaded yet.",
+      removePhoto: "Remove photo",
+      moveUp: "Move earlier",
+      moveDown: "Move later",
+      captionFa: "Caption (Persian)",
+      captionAr: "Caption (Arabic)",
+      captionEn: "Caption (English)",
+      save: "Save",
+      saved: "About page photos and video saved",
+      uploading: "Uploading…",
+      videoTooLarge: "The video is larger than 50 MB",
+      imageTooLarge: "The photo is larger than 10 MB",
+      tooManyPhotos: "You can add up to 12 photos",
+      viewPage: "View page on site",
+      unsaved: "Unsaved changes",
+      videoWrongType: "Only MP4 or WebM files are accepted",
+      videoUploadFailed: "The video could not be uploaded. Please try again",
+      invalidFiles: "Some files are not valid. Please upload them again",
+      leaveConfirm: "Photos and video are not saved yet. Leave without saving?",
+    },
     imagePlaceholder: {
       title: "While images load",
       desc: "What shows in place of product and banner photos until they finish loading.",
@@ -6150,6 +6299,13 @@ const en: Messages = {
     visitBody: "The pin on the map is the same location we share with customers.",
     shopCta: "Start shopping",
     contactCta: "Contact us",
+    galleryTitle: "Inside our store",
+    galleryBody: "A look around the Hills Eli Mart store and office.",
+    videoTitle: "Store video",
+    videoBody: "Take a short walk through the store with us.",
+    photoAlt: "Store photo",
+    prevPhoto: "Previous photo",
+    nextPhoto: "Next photo",
   },
   footer: {
     tagline: "Your neighbourhood market in Seeb — fresh groceries, delivered fast across Muscat and Seeb.",
