@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import type { Category, Product } from "@/app/_types/database.types";
 import { CategoryListItem } from "@/app/(storefront)/_components/CategoryListItem";
 import { StoreClock } from "@/app/(storefront)/_components/StoreClock";
+import { SidebarExtras } from "@/app/(storefront)/_components/SidebarExtras";
 import { cn } from "@/app/utils/cn";
 import { useTranslations } from "@/i18n/use-translations";
 import {
@@ -141,7 +142,11 @@ export function ShopSidebar({
         </nav>
 
       </div>
-      <StoreClock className="mt-4 w-[250px]" />
+      {/* Sticky: the clock and store cards follow the scroll, so the column never sits empty beside the products. */}
+      <div className="sticky top-[100px] mt-4 flex w-[250px] flex-col gap-3">
+        <StoreClock className="w-[250px]" />
+        {isSkeleton ? null : <SidebarExtras />}
+      </div>
     </aside>
   );
 }

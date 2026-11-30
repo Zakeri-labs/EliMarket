@@ -64,6 +64,11 @@ export type Messages = {
     shopByCategory: string;
     storeClockCity: string;
     storeOpen24h: string;
+    sidebarVisitTitle: string;
+    sidebarDirections: string;
+    sidebarAboutLink: string;
+    sidebarSeeStore: string;
+    opensNewTab: string;
     storeClockLabel: string;
     refine: string;
     inStockOnly: string;
@@ -1586,6 +1591,11 @@ const fa: Messages = {
     shopByCategory: "خرید بر اساس دسته",
     storeClockCity: "مسقط",
     storeOpen24h: "۲۴ ساعته باز",
+    sidebarVisitTitle: "به فروشگاه سر بزنید",
+    sidebarDirections: "مسیریابی",
+    sidebarAboutLink: "درباره فروشگاه",
+    sidebarSeeStore: "فروشگاه ما را ببینید",
+    opensNewTab: "در صفحه جدید باز می‌شود",
     storeClockLabel: "ساعت کنونی مسقط: {time}",
     refine: "فیلتر",
     inStockOnly: "فقط موجود",
@@ -3191,6 +3201,11 @@ const ar: Messages = {
     shopByCategory: "تسوق حسب الفئة",
     storeClockCity: "مسقط",
     storeOpen24h: "مفتوح ٢٤ ساعة",
+    sidebarVisitTitle: "زورونا في المتجر",
+    sidebarDirections: "الاتجاهات",
+    sidebarAboutLink: "عن المتجر",
+    sidebarSeeStore: "شاهد متجرنا",
+    opensNewTab: "يُفتح في علامة تبويب جديدة",
     storeClockLabel: "الوقت الآن في مسقط: {time}",
     refine: "تصفية",
     inStockOnly: "المتوفّر فقط",
@@ -4796,6 +4811,11 @@ const en: Messages = {
     shopByCategory: "Shop by category",
     storeClockCity: "Muscat",
     storeOpen24h: "24h open",
+    sidebarVisitTitle: "Visit the store",
+    sidebarDirections: "Get directions",
+    sidebarAboutLink: "About our store",
+    sidebarSeeStore: "See our store",
+    opensNewTab: "opens in a new tab",
     storeClockLabel: "Current time in Muscat: {time}",
     refine: "Refine",
     inStockOnly: "In stock only",
