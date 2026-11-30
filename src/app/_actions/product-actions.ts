@@ -1,5 +1,6 @@
 "use server";
 
+import { getCachedCatalogProducts, getCachedCategories, refreshCatalog } from "@/lib/storefront/catalog-data";
 import { isCountryCode } from "@/lib/countries";
 import { DEFAULT_CURRENCY } from "@/config/brand";
 import { createClient } from "@/core/supabase/server";
@@ -7,7 +8,6 @@ import { requireAdmin } from "@/core/supabase/auth-helpers";
 import { actionErrorMessage } from "@/i18n/action-error";
 import { serverT } from "@/i18n/server";
 import type {
-  Category,
   Product,
   ProductFeatureInput,
   ProductImageInput,
@@ -16,18 +16,13 @@ import type {
 } from "@/app/_types/database.types";
 import { generateBlurHashFromFile } from "@/lib/images/generate-blur-hash";
 import { coverFromImageInputs } from "@/lib/products/gallery";
-import { applyLiveCampaigns, applyLiveCampaignsToProducts } from "@/lib/campaigns/apply";
+import { applyLiveCampaigns } from "@/lib/campaigns/apply";
 import { loadActiveCampaigns } from "@/lib/campaigns/load";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 const PRODUCT_SELECT_CORE =
   "*, category:categories(*), brand:brands(*), features:product_features(*)";
 const PRODUCT_SELECT = `${PRODUCT_SELECT_CORE}, images:product_images(*)`;
-
-function isMissingProductImagesRelation(error: { message?: string; details?: string; hint?: string }) {
-  const text = `${error.message ?? ""} ${error.details ?? ""} ${error.hint ?? ""}`.toLowerCase();
-  return text.includes("product_images");
-}
 
 function hydrateProduct(product: Product): Product {
   const sorted = sortProductFeatures(product);
@@ -143,26 +138,7 @@ export async function syncProductImages(
 
 export async function getProductsAction() {
   try {
-    const supabase = await createClient();
-    const first = await supabase
-      .from("products")
-      .select(PRODUCT_SELECT)
-      .eq("is_active", true)
-      .order("name");
-    const { data, error } =
-      first.error && isMissingProductImagesRelation(first.error)
-        ? await supabase
-            .from("products")
-            .select(PRODUCT_SELECT_CORE)
-            .eq("is_active", true)
-            .order("name")
-        : first;
-    if (error) throw error;
-    const campaigns = await loadActiveCampaigns(supabase);
-    return {
-      success: true as const,
-      data: applyLiveCampaignsToProducts(((data ?? []) as Product[]).map(hydrateProduct), campaigns),
-    };
+    return { success: true as const, data: await getCachedCatalogProducts() };
   } catch (err) {
     return {
       success: false as const,
@@ -173,13 +149,7 @@ export async function getProductsAction() {
 
 export async function getCategoriesAction() {
   try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
-      .from("categories")
-      .select("*")
-      .order("sort_order");
-    if (error) throw error;
-    return { success: true as const, data: (data ?? []) as Category[] };
+    return { success: true as const, data: await getCachedCategories() };
   } catch (err) {
     return {
       success: false as const,
@@ -348,6 +318,7 @@ export async function createProductAction(input: {
       .eq("id", data.id)
       .single();
     if (refreshed.error) throw refreshed.error;
+    refreshCatalog();
     return { success: true as const, data: hydrateProduct(refreshed.data as Product) };
   } catch (err) {
     return {
@@ -450,8 +421,11 @@ export async function updateProductAction(
         .eq("id", id)
         .single();
       if (refreshed.error) throw refreshed.error;
+      refreshCatalog();
       return { success: true as const, data: hydrateProduct(refreshed.data as Product) };
     }
+
+    refreshCatalog();
 
     return { success: true as const, data: hydrateProduct(data as Product) };
   } catch (err) {
@@ -467,6 +441,7 @@ export async function deleteProductAction(id: string) {
     const { supabase } = await requireAdmin();
     const { error } = await supabase.from("products").delete().eq("id", id);
     if (error) throw error;
+    refreshCatalog();
     return { success: true as const };
   } catch (err) {
     return {

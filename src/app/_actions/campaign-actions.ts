@@ -1,5 +1,6 @@
 "use server";
 
+import { refreshCatalog } from "@/lib/storefront/catalog-data";
 import { parseOmanInput } from "@/config/oman-time";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/core/supabase/server";
@@ -30,6 +31,7 @@ export type CampaignInput = {
 };
 
 function revalidateCampaignPaths() {
+  refreshCatalog();
   revalidatePath("/");
   revalidatePath("/categories");
   revalidatePath("/search");

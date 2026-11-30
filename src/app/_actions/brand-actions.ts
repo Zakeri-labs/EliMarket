@@ -1,5 +1,6 @@
 "use server";
 
+import { refreshCatalog } from "@/lib/storefront/catalog-data";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/core/supabase/server";
 import { requireAdmin } from "@/core/supabase/auth-helpers";
@@ -7,6 +8,7 @@ import { actionErrorMessage } from "@/i18n/action-error";
 import type { Brand } from "@/app/_types/database.types";
 
 function revalidateBrandPaths() {
+  refreshCatalog();
   revalidatePath("/brands", "layout");
   revalidatePath("/");
   revalidatePath("/dashboard/brands");

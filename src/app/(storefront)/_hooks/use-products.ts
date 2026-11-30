@@ -32,6 +32,8 @@ export function useProducts() {
   // when page components hydrate. The server always renders the pending
   // skeleton, so report pending until hydration finishes to match it.
   const hydrated = useHydrated();
-  if (hydrated) return query;
+  // Server-rendered pages that ship the catalogue (HydrationBoundary) already have data on
+  // both server and client, so there is nothing to hide.
+  if (hydrated || query.data !== undefined) return query;
   return { ...query, data: undefined, error: null, isPending: true as const };
 }

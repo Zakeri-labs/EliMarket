@@ -1,5 +1,7 @@
 "use server";
 
+import { revalidateTag } from "next/cache";
+import { CATALOG_TAG, refreshCatalog } from "@/lib/storefront/catalog-data";
 import sharp from "sharp";
 import { after } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -317,6 +319,8 @@ export async function createQueuedSmartProductAction(input: {
       }),
     );
 
+    refreshCatalog();
+
     return { success: true as const, data: { id: productId } };
   } catch (err) {
     return {
@@ -450,6 +454,13 @@ async function runQueuedProductGeneration(input: {
 
     await syncProductFeatures(supabase, input.productId, catalog.features);
     await syncProductImages(supabase, input.productId, imageInputs);
+    // Runs inside after(), outside the action's own execution: updateTag is not allowed here,
+    // so mark the catalogue stale instead. Never let this break a finished generation.
+    try {
+      revalidateTag(CATALOG_TAG, "max");
+    } catch {
+      /* catalogue refreshes within 60s anyway */
+    }
 
     await notifyGenerationResult(supabase, {
       recipientId: input.recipientId,

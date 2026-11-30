@@ -1,5 +1,6 @@
 "use server";
 
+import { refreshCatalog } from "@/lib/storefront/catalog-data";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/core/supabase/auth-helpers";
 import { actionErrorMessage } from "@/i18n/action-error";
@@ -8,6 +9,7 @@ import type { Category } from "@/app/_types/database.types";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 function revalidateCategoryPaths() {
+  refreshCatalog();
   revalidatePath("/");
   revalidatePath("/categories");
   revalidatePath("/dashboard/categories");

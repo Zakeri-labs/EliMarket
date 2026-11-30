@@ -11,6 +11,6 @@ export function useCategories() {
       if (!result.success) throw new Error(result.error);
       return result.data;
     },
-    staleTime: 0,
+    staleTime: 60_000,
   });
 }
