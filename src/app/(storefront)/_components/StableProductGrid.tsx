@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Product } from "@/app/_types/database.types";
 import { ProductDealCard } from "@/app/(storefront)/_components/ProductDealCard";
+import { GridRowFiller, useTrailingCells } from "@/app/(storefront)/_components/GridRowFiller";
 import { cn } from "@/app/utils/cn";
 import { useTranslations } from "@/i18n/use-translations";
 
@@ -14,6 +15,8 @@ type Props = {
   className?: string;
   priorityCount?: number;
   emptyMessage?: string;
+  /** Category on screen, left out of the row-filler suggestions. */
+  excludeCategoryId?: string | null;
 };
 
 /**
@@ -29,11 +32,16 @@ export function StableProductGrid({
   className,
   priorityCount = 4,
   emptyMessage,
+  excludeCategoryId,
 }: Props) {
   const { t } = useTranslations();
   const rootRef = useRef<HTMLDivElement>(null);
   const [minHeight, setMinHeight] = useState<number | undefined>(undefined);
-  const slotCount = Math.max(minSlots, products.length || minSlots);
+  const hasProducts = !isSkeleton && products.length > 0;
+  // With real products the grid holds exactly them; a short last row gets the filler tile instead of blank slots.
+  const slotCount = hasProducts ? products.length : Math.max(minSlots, products.length || minSlots);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const trailing = useTrailingCells(gridRef, hasProducts ? products.length : 0);
   const showEmpty = !isSkeleton && products.length === 0;
 
   useLayoutEffect(() => {
@@ -51,6 +59,7 @@ export function StableProductGrid({
       style={minHeight ? { minHeight } : undefined}
     >
       <div
+        ref={gridRef}
         className={cn(
           "grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5",
           className,
@@ -78,6 +87,7 @@ export function StableProductGrid({
             </div>
           );
         })}
+        {hasProducts && trailing > 0 ? <GridRowFiller span={trailing} excludeCategoryId={excludeCategoryId} /> : null}
       </div>
       {showEmpty ? (
         <div className="absolute inset-0 flex items-center justify-center p-4">

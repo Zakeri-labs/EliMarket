@@ -69,6 +69,9 @@ export type Messages = {
     sidebarAboutLink: string;
     sidebarSeeStore: string;
     opensNewTab: string;
+    gridFillerTitle: string;
+    gridFillerBody: string;
+    gridFillerAll: string;
     storeClockLabel: string;
     refine: string;
     inStockOnly: string;
@@ -1596,6 +1599,9 @@ const fa: Messages = {
     sidebarAboutLink: "درباره فروشگاه",
     sidebarSeeStore: "فروشگاه ما را ببینید",
     opensNewTab: "در صفحه جدید باز می‌شود",
+    gridFillerTitle: "چیزهای بیشتر",
+    gridFillerBody: "سری هم به دسته‌های دیگر بزنید.",
+    gridFillerAll: "همه دسته‌ها",
     storeClockLabel: "ساعت کنونی مسقط: {time}",
     refine: "فیلتر",
     inStockOnly: "فقط موجود",
@@ -3206,6 +3212,9 @@ const ar: Messages = {
     sidebarAboutLink: "عن المتجر",
     sidebarSeeStore: "شاهد متجرنا",
     opensNewTab: "يُفتح في علامة تبويب جديدة",
+    gridFillerTitle: "المزيد للاكتشاف",
+    gridFillerBody: "استكشف أقسامنا الأخرى.",
+    gridFillerAll: "كل الأقسام",
     storeClockLabel: "الوقت الآن في مسقط: {time}",
     refine: "تصفية",
     inStockOnly: "المتوفّر فقط",
@@ -4816,6 +4825,9 @@ const en: Messages = {
     sidebarAboutLink: "About our store",
     sidebarSeeStore: "See our store",
     opensNewTab: "opens in a new tab",
+    gridFillerTitle: "More to explore",
+    gridFillerBody: "Explore our other aisles.",
+    gridFillerAll: "All categories",
     storeClockLabel: "Current time in Muscat: {time}",
     refine: "Refine",
     inStockOnly: "In stock only",

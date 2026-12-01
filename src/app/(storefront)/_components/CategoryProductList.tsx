@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getCategoriesAction, getProductsAction } from "@/app/_actions/product-actions";
 import { ProductDealCard } from "@/app/(storefront)/_components/ProductDealCard";
+import { GridRowFiller, useTrailingCells } from "@/app/(storefront)/_components/GridRowFiller";
+import { useCategories } from "@/app/(storefront)/_hooks/use-categories";
 import { mockProducts } from "@/app/(storefront)/_mocks/product-mock";
 import { useTranslations } from "@/i18n/use-translations";
 import { categoryAndDescendantSlugs } from "@/lib/categories/tree";
@@ -70,8 +72,13 @@ export function CategoryProductList({ slug, filters }: Props) {
     });
   }, [isSkeleton, locale, products, minPrice, maxPrice, onSale, sort]);
 
+  const gridRef = useRef<HTMLDivElement>(null);
+  const trailing = useTrailingCells(gridRef, isSkeleton ? 0 : items.length);
+  const { data: categories } = useCategories();
+  const excludeCategoryId = slug ? categories?.find((c) => c.slug === slug)?.id ?? null : null;
+
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    <div ref={gridRef} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
       {items.map((product, index) => (
         <ProductDealCard
           key={product.id}
@@ -81,6 +88,7 @@ export function CategoryProductList({ slug, filters }: Props) {
           priority={index < 4}
         />
       ))}
+      {!isSkeleton && trailing > 0 ? <GridRowFiller span={trailing} excludeCategoryId={excludeCategoryId} /> : null}
     </div>
   );
 }

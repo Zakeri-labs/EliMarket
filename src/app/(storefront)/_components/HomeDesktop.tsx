@@ -155,6 +155,7 @@ export function HomeDesktop() {
             ) : null}
           </div>
           <StableProductGrid
+            excludeCategoryId={selectedCategoryId}
             products={isPending ? mockProducts(locale).slice(0, 10) : filtered}
             isSkeleton={isPending}
             minSlots={10}
